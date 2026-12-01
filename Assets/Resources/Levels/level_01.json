@@ -1,0 +1,15 @@
+{
+    "patch": "Carrot Patch",
+    "intro": "Oh no! The storm threw crates all over my carrot patch. Tap two or more matching gems next to a crate to break it!",
+    "outro": "My carrots can breathe again! Thank you!",
+    "moves": 18,
+    "rows": [
+        "??????",
+        "??????",
+        "??????",
+        "??????",
+        "c????c",
+        "?cccc?",
+        "c????c"
+    ]
+}

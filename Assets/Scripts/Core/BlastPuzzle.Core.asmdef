@@ -1,0 +1,5 @@
+{
+    "name": "BlastPuzzle.Core",
+    "rootNamespace": "BlastPuzzle.Core",
+    "noEngineReferences": true
+}

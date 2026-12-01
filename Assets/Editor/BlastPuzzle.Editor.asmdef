@@ -1,0 +1,6 @@
+{
+    "name": "BlastPuzzle.Editor",
+    "rootNamespace": "BlastPuzzle.Editor",
+    "references": ["BlastPuzzle.Core", "BlastPuzzle.Client"],
+    "includePlatforms": ["Editor"]
+}

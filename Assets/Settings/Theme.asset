@@ -1,0 +1,48 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6d7649a09ce224638b0a880aa152895a, type: 3}
+  m_Name: Theme
+  m_EditorClassIdentifier: BlastPuzzle.Client::BlastPuzzle.Client.Theme
+  red: {fileID: 21300000, guid: 1867811e524a44a8a9df035cf83b21e9, type: 3}
+  green: {fileID: 21300000, guid: 4b7a94a76e46c40d6bf3f5abc078885d, type: 3}
+  blue: {fileID: 21300000, guid: 596b0c8b590b0458f9827797a2b970d0, type: 3}
+  yellow: {fileID: 21300000, guid: e0e1a1327ee374a46a19efcc2a4926a8, type: 3}
+  rocket: {fileID: 21300000, guid: cf0d5190ead074679988f09e520a9310, type: 3}
+  crate: {fileID: 21300000, guid: f9edb323decfe413fb04529dd32939fc, type: 3}
+  stone: {fileID: 21300000, guid: f58416249f80c461dbe20f45f935b6ad, type: 3}
+  cell: {fileID: 21300000, guid: 51a486de901814a9e96997779e8c922b, type: 3}
+  poppy: {fileID: 21300000, guid: 9360bee8cae9f4009ae458a4bde26fb6, type: 3}
+  background: {fileID: 21300000, guid: 7451958166df54ca689f9be21c70e5f8, type: 3}
+  cloud1: {fileID: 21300000, guid: 596a3434ddf2c4a26beb987e8c621050, type: 3}
+  cloud2: {fileID: 21300000, guid: d37225f0d768349c8ba3963dded5ff55, type: 3}
+  treeBare: {fileID: 21300000, guid: a91e417b1305b4120b9acb5c52bd35c8, type: 3}
+  treeBloom: {fileID: 21300000, guid: 39025e08a905e4666b686ea0c359653e, type: 3}
+  bush: {fileID: 21300000, guid: 526bd40e02bdb4ecb9231c4488adb8b7, type: 3}
+  flowers:
+  - {fileID: 21300000, guid: 464786070f1e34182b2ea41008e61ba3, type: 3}
+  - {fileID: 21300000, guid: 7d78f42270ca6444690992903947a972, type: 3}
+  - {fileID: 21300000, guid: ed6e99c93b53542b19a508409d66ae84, type: 3}
+  bubble: {fileID: 21300000, guid: 1b35be12ca12448b7926475577ca24c8, type: 3}
+  node: {fileID: 21300000, guid: 2466d655a5af44581862c9ad69f5f3ab, type: 3}
+  star: {fileID: 21300000, guid: 581a3eb10d057406d8e9148f2ddb326e, type: 3}
+  logo: {fileID: 21300000, guid: 92774df6eba684b56a21e99094ac8fed, type: 3}
+  font: {fileID: 12800000, guid: 1c3f7cc88e1924157a4be0ef9178d5c4, type: 3}
+  particleMaterial: {fileID: 2100000, guid: 20e144fa1f7ce46d797ee9a59f1e5ff4, type: 2}
+  pop: {fileID: 8300000, guid: 81ccb18b2c9dd4828899787950a8a19d, type: 3}
+  rocketSound: {fileID: 8300000, guid: ed959dd5dff514b2abd6050eb5bdada2, type: 3}
+  crateBreak: {fileID: 8300000, guid: b4318bdf8f8a545f8965787b84b0dab9, type: 3}
+  invalid: {fileID: 8300000, guid: 0d5e59349d6b64722b2a2d5d3580c7a4, type: 3}
+  win: {fileID: 8300000, guid: a2d5e3f41f3b943e9bc8234a2681a0a9, type: 3}
+  lose: {fileID: 8300000, guid: acffb855b2e4f4c6f9f4abc25422452b, type: 3}
+  sky: {r: 0.82, g: 0.93, b: 0.98, a: 1}
+  cellTint: {r: 0.72, g: 0.56, b: 0.42, a: 0.92}
+  text: {r: 0.33, g: 0.22, b: 0.15, a: 1}

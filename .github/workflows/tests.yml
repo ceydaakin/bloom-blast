@@ -1,0 +1,17 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  core:
+    # The game rules are plain C# with no UnityEngine reference, so they run on .NET in seconds,
+    # without a Unity license. The same files run as EditMode tests inside Unity.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "8.0.x"
+      - run: dotnet test tests-dotnet/Core.Tests.csproj

@@ -1,0 +1,35 @@
+# Unity (based on github/gitignore Unity.gitignore)
+/[Ll]ibrary/
+/[Tt]emp/
+/[Oo]bj/
+/[Bb]uild/
+/[Bb]uilds/
+/[Ll]ogs/
+/[Uu]ser[Ss]ettings/
+/[Mm]emoryCaptures/
+/[Rr]ecordings/
+*.csproj
+!tests-dotnet/*.csproj
+*.sln
+*.slnx
+*.suo
+*.user
+*.pidb
+*.booproj
+*.userprefs
+*.apk
+*.aab
+.vs/
+.idea/
+.vscode/
+.DS_Store
+
+# dotnet test project
+tests-dotnet/bin/
+tests-dotnet/obj/
+
+# Downloaded asset packs (tools/fetch_assets.py re-downloads them)
+.cache/
+
+# Unity IAP writes this stub on import; the game has no purchases
+/Assets/Resources/BillingMode.json*

@@ -1,0 +1,9 @@
+{
+    "name": "BlastPuzzle.Client",
+    "rootNamespace": "BlastPuzzle.Client",
+    "references": [
+        "BlastPuzzle.Core",
+        "UnityEngine.UI",
+        "Unity.InputSystem"
+    ]
+}
