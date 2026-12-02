@@ -13,6 +13,9 @@ namespace BlastPuzzle.Client
     /// </summary>
     public sealed class Ui : MonoBehaviour
     {
+        /// <summary>The design's type roles: DM Sans for text, Young Serif for titles and numbers, DM Mono for caps labels.</summary>
+        public enum Face { Regular, SemiBold, Bold, Serif, Mono }
+
         public const float DesignWidth = 390f;
         public const float DesignHeight = 844f;
         const float SpriteScale = 3f;   // tools/make_ui.py draws at 3 sprite pixels per design point
@@ -134,10 +137,10 @@ namespace BlastPuzzle.Client
             return image;
         }
 
-        public Text Label(Transform parent, string text, int size, Color colour, TextAnchor align = TextAnchor.MiddleCenter)
+        public Text Label(Transform parent, string text, int size, Color colour, TextAnchor align = TextAnchor.MiddleCenter, Face face = Face.Regular)
         {
             var label = New("Label", parent).gameObject.AddComponent<Text>();
-            label.font = Theme.font;
+            label.font = FontFor(face);
             label.text = text;
             label.fontSize = size;
             label.color = colour;
@@ -145,25 +148,36 @@ namespace BlastPuzzle.Client
             label.raycastTarget = false;
             label.horizontalOverflow = HorizontalWrapMode.Wrap;
             label.verticalOverflow = VerticalWrapMode.Overflow;
-            label.lineSpacing = 0.95f;
+            label.lineSpacing = face == Face.Serif ? 0.9f : 1f;
+            label.supportRichText = true;
             return label;
         }
 
-        /// <summary>White title text with an ink edge and a drop below (the design's text-shadow).</summary>
-        public static void Ink(Text label, Color edge, float width = 2f, float drop = 3f)
+        Font FontFor(Face face)
         {
-            var outline = label.gameObject.AddComponent<Outline>();
-            outline.effectColor = edge;
-            outline.effectDistance = new Vector2(width, width);
-            var shadow = label.gameObject.AddComponent<Shadow>();
-            shadow.effectColor = edge;
-            shadow.effectDistance = new Vector2(0f, -drop);
+            switch (face)
+            {
+                case Face.SemiBold: return Theme.sansSemiBold;
+                case Face.Bold: return Theme.sansBold;
+                case Face.Serif: return Theme.serif;
+                case Face.Mono: return Theme.mono;
+                default: return Theme.sans;
+            }
+        }
+
+        /// <summary>A label placed in a parent box: x, y from its top-left corner.</summary>
+        public Text LabelIn(Transform parent, string text, int size, Color colour, float x, float y, float w, float h,
+            TextAnchor align = TextAnchor.MiddleLeft, Face face = Face.Regular)
+        {
+            var label = Label(parent, text, size, colour, align, face);
+            In(label.rectTransform, x, y, w, h);
+            return label;
         }
 
         /// <summary>A label filling its parent, inset from the edges.</summary>
-        public Text FillLabel(Transform parent, string text, int size, Color colour, float inset = 0f, float dropForShadow = 0f)
+        public Text FillLabel(Transform parent, string text, int size, Color colour, float inset = 0f, float dropForShadow = 0f, Face face = Face.Regular)
         {
-            var label = Label(parent, text, size, colour);
+            var label = Label(parent, text, size, colour, TextAnchor.MiddleCenter, face);
             var r = Stretch(label.rectTransform);
             r.offsetMin = new Vector2(inset, inset + dropForShadow);
             r.offsetMax = new Vector2(-inset, -inset);
@@ -209,17 +223,30 @@ namespace BlastPuzzle.Client
         }
 
         /// <summary>Pops a widget in: the scale overshoots and settles (easeOutBack).</summary>
-        public void PopIn(Transform t, float time = 0.3f)
+        public void PopIn(Transform t, float time = 0.3f, float delay = 0f)
         {
             // Grow from the middle, not the corner the layout pivots on.
-            if (t is RectTransform r && r.pivot != new Vector2(0.5f, 0.5f))
-            {
-                var shift = (new Vector2(0.5f, 0.5f) - r.pivot) * r.rect.size;
-                r.pivot = new Vector2(0.5f, 0.5f);
-                r.anchoredPosition += shift;
-            }
+            if (t is RectTransform r) CentrePivot(r);
             t.localScale = Vector3.zero;
-            StartCoroutine(Tween.Run(time, Tween.OutBack, k => t.localScale = Vector3.one * k));
+            StartCoroutine(PopAfter(t, time, delay));
+        }
+
+        /// <summary>Moves the pivot to the middle without moving the box, so scale and spin act on its centre.</summary>
+        public static void CentrePivot(RectTransform r)
+        {
+            if (r.pivot == new Vector2(0.5f, 0.5f)) return;
+            var shift = (new Vector2(0.5f, 0.5f) - r.pivot) * r.rect.size;
+            r.pivot = new Vector2(0.5f, 0.5f);
+            r.anchoredPosition += shift;
+        }
+
+        static IEnumerator PopAfter(Transform t, float time, float delay)
+        {
+            if (delay > 0f) yield return new WaitForSeconds(delay);
+            yield return Tween.Run(time, Tween.OutBack, k =>
+            {
+                if (t != null) t.localScale = Vector3.one * k;
+            });
         }
     }
 }

@@ -8,6 +8,7 @@ namespace BlastPuzzle.Client
     {
         public string name;
         public int cost;
+        public string done;   // the headline once it is restored ("The path is clear!")
     }
 
     [Serializable]
@@ -15,6 +16,7 @@ namespace BlastPuzzle.Client
     {
         public string name;
         public string next;   // what Hoot says comes after this area ("" for the last one)
+        public string beat;   // the area's story in one line, on the garden journey
         public GardenTask[] tasks;
     }
 
@@ -41,9 +43,11 @@ namespace BlastPuzzle.Client
             foreach (var area in book.areas)
             {
                 if (area.tasks == null || area.tasks.Length == 0) throw new InvalidOperationException($"Area {area.name} has no tasks.");
+                if (string.IsNullOrEmpty(area.beat)) throw new InvalidOperationException($"Area {area.name} has no story beat.");
                 foreach (var task in area.tasks)
                 {
                     if (task.cost <= 0) throw new InvalidOperationException($"Task {task.name} must cost at least one star.");
+                    if (string.IsNullOrEmpty(task.done)) throw new InvalidOperationException($"Task {task.name} has no done line.");
                     stars += task.cost;
                 }
                 book.TaskCount += area.tasks.Length;
@@ -62,6 +66,14 @@ namespace BlastPuzzle.Client
                 taskIndex -= areas[a].tasks.Length;
             }
             return (areas.Length - 1, areas[areas.Length - 1].tasks.Length);   // everything done
+        }
+
+        /// <summary>The index (across areas) of an area's first task.</summary>
+        public int FirstTaskOf(int area)
+        {
+            var first = 0;
+            for (var a = 0; a < area; a++) first += areas[a].tasks.Length;
+            return first;
         }
 
         public GardenTask Task(int taskIndex)

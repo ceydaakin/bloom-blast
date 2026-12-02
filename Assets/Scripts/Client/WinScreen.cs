@@ -3,7 +3,10 @@ using UnityEngine;
 
 namespace BlastPuzzle.Client
 {
-    /// <summary>Design screen 4, Win: "Hooray!", the star earned (rays behind it), Poppy and Hoot, Continue.</summary>
+    /// <summary>
+    /// Level cleared: "Hooray!", the star popping into its disc, what the win was worth, Poppy cheering
+    /// her line, then Continue (to the garden tasks when a task is affordable) and a way home.
+    /// </summary>
     public sealed class WinScreen
     {
         readonly Ui _ui;
@@ -17,42 +20,50 @@ namespace BlastPuzzle.Client
 
         public void Hide() => _layer.gameObject.SetActive(false);
 
-        public void Show(int number, bool earnedStar, string outro, Action onContinue)
+        /// <param name="onHome">null when Continue already goes home (then the text link is left out)</param>
+        public void Show(int number, bool earnedStar, string outro, int movesLeft, int cleared, Action onContinue, Action onHome)
         {
             _ui.Clear(_layer);
             _layer.gameObject.SetActive(true);
             var t = _ui.Theme;
-            _ui.Shade(_layer, new Color(1f, 0.96f, 0.84f, 0.85f));
 
-            var rays = _ui.Image(_layer, t.rays, "Rays").rectTransform;
-            rays.anchorMin = rays.anchorMax = new Vector2(0.5f, 1f);
-            rays.pivot = new Vector2(0.5f, 0.5f);
-            rays.sizeDelta = new Vector2(640, 640);
-            rays.anchoredPosition = new Vector2(0, -280);
-            Motion.Add(rays, Motion.Kind.Spin);
+            var rays = Ui.Top(_ui.Image(_layer, t.rays, "Rays").rectTransform, -15, 68, 420, 420);
+            Motion.Add(rays, Motion.Kind.Spin, 0.6f);
+            var label = _ui.Label(_layer, $"LEVEL {number} CLEARED", 12, t.muted, TextAnchor.MiddleCenter, Ui.Face.Mono);
+            Ui.Top(label.rectTransform, 0, 72, Ui.DesignWidth, 18);
+            var title = _ui.Label(_layer, "Hooray!", 52, t.ink, TextAnchor.MiddleCenter, Ui.Face.Serif);
+            Ui.Top(title.rectTransform, 0, 94, Ui.DesignWidth, 62);
+            var halo = Ui.Top(_ui.Image(_layer, t.halo, "Halo").rectTransform, 81, 174, 228, 228);
+            Motion.Add(halo, Motion.Kind.Spin, 1.6f);
+            var disc = Ui.Top(_ui.Image(_layer, t.disc, "Disc").rectTransform, 95, 188, 200, 200);
+            var star = Ui.In(_ui.Image(disc, t.starBig, "Star").rectTransform, 34, 34, 132, 132);
+            _ui.PopIn(star, 0.6f, 0.2f);
 
-            var title = _ui.Label(_layer, "Hooray!", 52, t.starYellow);
-            Ui.Ink(title, t.ink, 3f, 4f);
-            Ui.Top(title.rectTransform, 0, 66, Ui.DesignWidth, 70);
-            Ui.Top(_ui.Label(_layer, $"Level {number} complete", 22, t.ink).rectTransform, 0, 140, Ui.DesignWidth, 30);
+            var reward = earnedStar ? "+1 star for the garden" : "Already restored";
+            var pillWidth = earnedStar ? 228f : 180f;
+            var pill = Ui.Top(_ui.Image(_layer, t.pillDark, "Reward").rectTransform, (Ui.DesignWidth - pillWidth) / 2f, 404, pillWidth, 40);
+            Ui.Stretch(_ui.Label(pill, reward, 18, t.cream, TextAnchor.MiddleCenter, Ui.Face.SemiBold).rectTransform);
 
-            var star = Ui.Top(_ui.Image(_layer, t.star, "Star").rectTransform, 115, 196, 160, 160);
-            _ui.PopIn(star, 0.5f);
-            var reward = earnedStar ? "+1 star" : "Already restored";
-            Ui.Top(_ui.Label(_layer, reward, 26, t.ink).rectTransform, 0, 364, Ui.DesignWidth, 36);
+            Stat("MOVES LEFT", movesLeft.ToString(), 20);
+            Stat("CLEARED", cleared.ToString(), 200);
 
-            var poppy = Ui.Top(Widgets.Character(_ui, _layer, t.poppy, "Poppy").rectTransform, 62, 440, 130, 130);
-            poppy.localRotation = Quaternion.Euler(0, 0, 6);
-            Motion.Add(poppy, Motion.Kind.Bob, 2f);
-            var hoot = Ui.Top(Widgets.Character(_ui, _layer, t.hoot, "Hoot").rectTransform, 210, 470, 100, 100);
-            hoot.localRotation = Quaternion.Euler(0, 0, -5);
+            Widgets.Character(_ui, Ui.Top(Ui.New("Poppy", _layer), 22, 548, 96, 115), Who.Poppy, Mood.Cheer);
+            var bubble = Ui.Top(Ui.New("PoppySays", _layer), 122, 572, 248, 92);
+            Widgets.Bubble(_ui, bubble, "Poppy", outro, 15, cream: true);
+            _ui.PopIn(bubble, 0.4f, 0.9f);
 
-            var bubble = Ui.Top(Ui.New("PoppySays", _layer), 30, 600, 330, 78);
-            Widgets.Bubble(_ui, bubble, outro, 17).alignment = TextAnchor.MiddleCenter;
+            var go = Widgets.Primary(_ui, _layer, "Continue", 28, onContinue);
+            Ui.Bottom(go.rectTransform, 20, onHome != null ? 84 : 40, 350, 72);
+            Motion.Add(go, Motion.Kind.Pulse, 0.5f);
+            if (onHome != null) Ui.Bottom(Widgets.TextLink(_ui, _layer, "Back to home", onHome).rectTransform, 95, 34, 200, 44);
+        }
 
-            var go = Widgets.GreenButton(_ui, _layer, "Continue", 34, onContinue);
-            Ui.Bottom(go.rectTransform, 24, 56, 342, 80);
-            Motion.Add(go, Motion.Kind.Pulse, 0.6f);
+        void Stat(string caption, string value, float x)
+        {
+            var t = _ui.Theme;
+            var card = Ui.Top(_ui.Image(_layer, t.card, caption).rectTransform, x, 466, 170, 72);
+            _ui.LabelIn(card, caption, 11, t.muted, 16, 12, 150, 16, TextAnchor.MiddleLeft, Ui.Face.Mono);
+            _ui.LabelIn(card, value, 30, t.ink, 16, 28, 150, 36, TextAnchor.MiddleLeft, Ui.Face.Serif);
         }
     }
 }

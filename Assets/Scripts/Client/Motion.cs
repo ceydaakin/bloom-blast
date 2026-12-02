@@ -2,10 +2,11 @@ using UnityEngine;
 
 namespace BlastPuzzle.Client
 {
-    /// <summary>Idle life for UI pieces: a character's bob, a call-to-action's pulse, the win rays' spin.</summary>
+    /// <summary>Idle life for UI pieces: a call-to-action's pulse, the win rays' spin, a swaying tree.
+    /// Characters have their own CharacterView.</summary>
     public sealed class Motion : MonoBehaviour
     {
-        public enum Kind { Bob, Pulse, Spin, Worry }
+        public enum Kind { Pulse, Spin, Sway }
 
         public Kind kind;
         public float amount = 1f;
@@ -15,6 +16,7 @@ namespace BlastPuzzle.Client
 
         public static Motion Add(Component target, Kind kind, float amount = 1f)
         {
+            if (target.transform is RectTransform r) Ui.CentrePivot(r);
             var m = target.gameObject.AddComponent<Motion>();
             m.kind = kind;
             m.amount = amount;
@@ -33,17 +35,14 @@ namespace BlastPuzzle.Client
             var t = Time.time + _phase;
             switch (kind)
             {
-                case Kind.Bob:
-                    _rect.anchoredPosition = _home + new Vector2(0f, Mathf.Abs(Mathf.Sin(t * 3f)) * 6f * amount);
-                    break;
                 case Kind.Pulse:
                     transform.localScale = Vector3.one * (1f + 0.04f * amount * Mathf.Sin(Time.time * 4f));
                     break;
                 case Kind.Spin:
                     transform.localRotation = Quaternion.Euler(0f, 0f, -Time.time * 12f * amount);
                     break;
-                case Kind.Worry:
-                    transform.localRotation = Quaternion.Euler(0f, 0f, -8f + Mathf.Sin(t * 18f) * 3f * amount);
+                case Kind.Sway:
+                    transform.localRotation = Quaternion.Euler(0f, 0f, Mathf.Sin(t * 4.5f) * 5.5f * amount);
                     break;
             }
         }
