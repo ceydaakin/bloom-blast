@@ -6,7 +6,7 @@ no installed font and renders the same everywhere (rsvg on macOS ignores fontcon
 Kenney rabbit, embedded as an image.
 
 Outputs:  docs/logo.svg, docs/logo.png         (README)
-          Assets/Art/UI/logo.png               (title on the map screen)
+          Assets/Art/UI/logo.png               (title on the home screen)
           docs/icon.svg, Assets/Art/UI/icon.png (1024x1024 app icon)
 Usage:    python3 tools/make_logo.py   (run tools/fetch_assets.py first)
 """

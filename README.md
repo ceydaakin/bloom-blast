@@ -1,83 +1,139 @@
-<p align="center"><img src="docs/logo.png" alt="Bloom Blast" width="360"></p>
+<p align="center"><img src="docs/logo.png" alt="Bloom Blast" width="380"></p>
 
-# Bloom Blast
+<p align="center"><b>A cosy tap-blast puzzle game made in Unity 6.</b><br>
+Blast gems, break the storm's crates and boulders, and bring a bunny's garden back to life.</p>
 
-A tap-blast puzzle game made in Unity 6. A storm wrecked Poppy the bunny's garden. Clear the crates and
-boulders it left behind, earn a star for every level you win, and spend the stars to bring the garden
-back, one task at a time. Hoot the owl worries the whole way.
+<p align="center">
+<img src="docs/demo.gif" alt="Gameplay: home, level start, playing, win, garden task" width="300">
+</p>
 
-<p align="center"><img src="docs/demo.gif" alt="Autoplay recording: home, level start, play, win, garden task" width="300"></p>
+<p align="center">
+<a href="#the-story">Story</a> ·
+<a href="#how-to-play">How to play</a> ·
+<a href="#screens">Screens</a> ·
+<a href="#the-garden">The garden</a> ·
+<a href="#under-the-hood">Under the hood</a> ·
+<a href="#documentation">Docs</a> ·
+<a href="#run-it">Run it</a>
+</p>
 
-*Recorded from the game itself: `-autoplay` plays with the built-in bot and `-capture` saves the frames.*
+---
 
-## The game
+## The story
 
-- **Tap** a group of 2 or more same-coloured gems to clear it. A group of **4 or more** leaves a
-  **rocket** behind, and tapping the rocket clears its whole row or column. Rockets set each other off.
-- **Crates** break when you clear gems next to them. **Tough crates** take two hits. **Boulders** only
-  crack under a rocket.
-- **50 levels in 5 garden areas** (Front Gate, Veggie Beds, Pond, Orchard, Greenhouse). Each area
-  brings one new idea and teaches it on a level of its own.
-- **Stars buy garden tasks.** Each area has five tasks, and each task changes the garden scene
-  (crates become a flower path, a bare tree blooms, a fence goes up).
-- **Characters show the stakes.** Poppy gives a tip before each level, cheers you on, and trembles
-  when you are down to your last few moves. Hoot fusses about what is left.
-- **Game feel:** gems merge into rockets, tiles fall with a bounce, crates burst into particles,
-  rockets shake the screen, a sound plays on every action, and a lost level ends on a "so close"
-  screen with a one-tap retry.
+A storm swept through the garden overnight. Crates are piled on the paths, boulders have rolled
+into the vegetable beds and the pond is full of waterlogged boxes.
 
-## How it is built
+<table>
+<tr>
+<td width="110" align="center"><img src="Assets/Art/Character/poppy.png" width="88" alt="Poppy"></td>
+<td><b>Poppy</b> is the gardener: brave, cheerful and certain that every pile can be cleared.
+She gives you a tip before each level, cheers when you make a rocket, and starts to tremble when you
+are down to your last few moves.</td>
+</tr>
+<tr>
+<td align="center"><img src="Assets/Art/Character/hoot.png" width="80" alt="Hoot"></td>
+<td><b>Hoot</b> is the owl who lives in the old apple tree. He is sure everything will go wrong,
+counts every move out loud and is secretly the proudest of all when a task is done.</td>
+</tr>
+</table>
 
-```
-Assets/Scripts/Core     the rules: pure C#, no UnityEngine reference, immutable Board and Game
-Assets/Scripts/Client   views only: board animation, UI screens, input, camera
-Assets/Editor           generates the theme, scene and player settings from code; builds players
-Assets/Tests/EditMode   NUnit tests for Core (run in Unity and on plain .NET)
-tools/                  asset fetch, UI kit drawing, logo, and the LevelLab level tuner
-```
+Each level you win earns a star, and each star goes into fixing the garden: clearing the path,
+replanting a tree, mending the fence. Five areas, fifty levels, one garden in full bloom at the end.
 
-- **The rules live in one place.** `Board.Tap` returns a `MoveResult` (cleared, damaged, rocket
-  spawned, falls, refills) and the view plays it back as animation. The client never re-implements
-  a rule.
-- **Randomness goes through `IRandom`**, so tests and simulations replay exactly.
-- **38 tests** cover groups, rockets and chains, gravity, refill, deadlock rerolls, tough crates, the
-  bot and the star meta. The same files run as Unity EditMode tests and under `dotnet test`, so CI
-  needs no Unity license. Each guard was checked by breaking it and watching its test fail.
-- **The project is generated from code.** `ProjectBuilder.Setup` creates the theme asset, the scene
-  and the player settings, so a fresh clone needs no hand-wiring in the editor.
+## How to play
 
-### Levels tuned by simulation
+Tap a group of **two or more** touching gems of the same colour to clear it. Clear all the
+obstacles before you run out of moves.
 
-`tools/LevelLab` builds each level from a difficulty curve, then plays it 300 times with the
-built-in bot on the real Core rules:
+| | | |
+|:---:|---|---|
+| <img src="Assets/Art/Tiles/red.png" width="40"> <img src="Assets/Art/Tiles/green.png" width="40"> <img src="Assets/Art/Tiles/blue.png" width="40"> <img src="Assets/Art/Tiles/yellow.png" width="40"> | **Gems** | Four colours, each with its own shape (heart, circle, diamond, star), so colour-blind players can tell them apart. |
+| <img src="Assets/Art/Tiles/rocket.png" width="48"> | **Rocket** | Clear **four or more** gems and a rocket appears where you tapped. Tap it to clear its whole row or column. A rocket that hits another rocket fires it too. |
+| <img src="Assets/Art/Tiles/crate.png" width="40"> | **Crate** | Breaks when you clear gems right next to it. |
+| <img src="Assets/Art/Tiles/crate_tough.png" width="40"> | **Tough crate** | Soaked in the pond: takes two hits. The first one snaps its straps. |
+| <img src="Assets/Art/Tiles/stone.png" width="48"> | **Boulder** | Too heavy for a blast. Only a rocket cracks it. |
 
-- **Move count:** `moves` is the bot's median moves-to-clear times a slack. Tutorials get the most
-  spare moves and area finales the fewest.
-- **The curve is a saw-tooth.** Every 5th level is hard, the 10th closes the area, and the next one
-  drops back down.
-- **Every shipped level is proven beatable.** A layout the bot cannot clear is re-rolled.
+Gems fall to fill the gaps and new ones drop in from the top. If the board ever has no move left,
+it reshuffles by itself, so you are never stuck.
 
-| beat | levels | bot win rate |
-|---|---|---|
-| tutorial | 1, 3, 11, 21 | 92% |
-| normal | the rest | 81% |
-| hard | 5, 15, 25, 35, 45 | 67% |
-| area finale | 10, 20, 30, 40, 50 | 60% |
+## Screens
 
-The full per-level report is in [docs/levels.md](docs/levels.md).
+<table>
+<tr>
+<td align="center"><img src="docs/screens/home.png" width="200"><br><b>Home</b><br><sub>the garden, your stars and the next task</sub></td>
+<td align="center"><img src="docs/screens/level-start.png" width="200"><br><b>Level start</b><br><sub>goals, moves and Poppy's tip</sub></td>
+<td align="center"><img src="docs/screens/in-game.png" width="200"><br><b>In game</b><br><sub>tough crates on level 21</sub></td>
+</tr>
+<tr>
+<td align="center"><img src="docs/screens/win.png" width="200"><br><b>Hooray!</b><br><sub>+1 star to spend in the garden</sub></td>
+<td align="center"><img src="docs/screens/close-fail.png" width="200"><br><b>So close!</b><br><sub>what was left, and a one-tap retry</sub></td>
+<td align="center"><img src="docs/screens/tasks.png" width="200"><br><b>Garden tasks</b><br><sub>stars become flowers, trees and fences</sub></td>
+</tr>
+<tr>
+<td align="center"><img src="docs/screens/rocket.png" width="200"><br><b>Two moves left</b><br><sub>Poppy worries, a rocket waits</sub></td>
+<td align="center"><img src="docs/screens/boulders.png" width="200"><br><b>Veggie Beds</b><br><sub>boulders only crack under rockets</sub></td>
+<td align="center"><img src="docs/screens/late-game.png" width="200"><br><b>Greenhouse</b><br><sub>everything at once, level 41</sub></td>
+</tr>
+</table>
 
-### UI from design tokens
+## The garden
 
-The six screens (home, level start, in game, win, close fail, garden tasks) were designed as
-390 x 844 mockups first:
-- `tools/make_ui.py` draws the panels, buttons and badges from the mockups' colour tokens and writes
-  their 9-slice borders, which `ArtImporter` applies on import.
-- Screens are laid out in code with the mockups' own point values.
+The fifty levels are split over five areas. Each area brings **one new idea** and teaches it on a
+level of its own, with the tool you need already on the board:
+
+| Area | Levels | What's new | Its five tasks |
+|---|---|---|---|
+| 🌸 **Front Gate** | 1-10 | crates; your first rocket on level 3 | clear the path, replant the apple tree, plant the flower bed, fix the fence, paint the gate |
+| 🥕 **Veggie Beds** | 11-20 | boulders (level 11 hands you two rockets aimed at them) | dig the carrot rows, plant the pear tree, sow the lettuce, build the bean fence, grow the pumpkins |
+| 🐸 **Pond** | 21-30 | tough crates | clean the pond edge, plant the willow, bring back the lilies, fence the frog corner, light the lanterns |
+| 🍒 **Orchard** | 31-40 | all three together on bigger boards | prune the hedges, plant the cherry tree, sow the wildflowers, mend the orchard fence, set the picnic table |
+| 🌻 **Greenhouse** | 41-50 | the toughest mixes | sweep the glass, plant the lemon tree, pot the seedlings, fix the trellis, grow the giant sunflower |
+
+Every area's tasks cost exactly ten stars, one per level, so finishing an area's levels always
+finishes its garden. Every 5th level is a harder one and every 10th is the area's big finale, and
+then the next level eases off again so you can breathe.
+
+## Under the hood
+
+- **The rules are plain C#** (`Assets/Scripts/Core`): no `UnityEngine` reference, immutable `Board`
+  and `Game`, and randomness behind an `IRandom` seam. A tap returns a `MoveResult` describing every
+  change, and the Unity side only animates it.
+- **38 tests** run both in Unity's Test Runner and on plain .NET (`dotnet test`), so CI checks the
+  rules without a Unity license. Each guard was checked by breaking it on purpose and watching its
+  test fail.
+- **Levels are tuned by simulation.** `tools/LevelLab` plays each level 300 times with the built-in
+  bot and sets the move count from the results. The chart shows the saw-tooth it produces: each
+  area's hard levels and finale get fewer spare moves, then the next level drops back.
+
+  <p align="center"><img src="docs/difficulty.png" alt="Moves per level and bot win rate per level, coloured by tutorial, normal, hard and finale" width="720"></p>
+
+- **The UI is drawn from design tokens.** The six screens were designed as phone mockups first.
+  `tools/make_ui.py` turns their colours and corner radii into 9-slice sprites, and the screens are
+  laid out in code with the mockups' own measurements.
+- **Everything is generated from code:** the art import settings, the theme, the scene, the player
+  settings and the builds. A fresh clone needs no hand-wiring in the editor.
+
+## Documentation
+
+| Doc | What's inside |
+|---|---|
+| [Game design](docs/game-design.md) | pillars, the core and meta loops, characters, obstacles, difficulty, the research behind it |
+| [Architecture](docs/architecture.md) | layers, what happens on one tap, the screen flow, saves |
+| [Level design](docs/level-design.md) | how LevelLab builds and tunes the 50 levels, and how to change the curve |
+| [Art and UI](docs/art-and-ui.md) | the asset pipeline, the UI kit, the logo, layout rules |
+| [Testing](docs/testing.md) | what the tests cover, mutation checks, CI, autoplay recordings |
+| [Level report](docs/levels.md) | every level's size, obstacles, moves and bot win rate |
+
+Each code folder has its own README too: [Core](Assets/Scripts/Core/README.md),
+[Client](Assets/Scripts/Client/README.md), [Editor](Assets/Editor/README.md),
+[Tests](Assets/Tests/README.md), [Resources](Assets/Resources/README.md), [tools](tools/README.md).
 
 ## Run it
 
-Requires Unity **6000.3.29f1** (Unity 6.3 LTS). Open the folder in Unity Hub and press Play, or work
-headless:
+You need **Unity 6000.3.29f1** (Unity 6.3 LTS). Open the folder in Unity Hub and press **Play**.
+
+Or build from the terminal:
 
 ```sh
 python3 tools/fetch_assets.py      # download the CC0 art and sound packs, copy what the game uses
@@ -86,20 +142,20 @@ UNITY=/Applications/Unity/Hub/Editor/6000.3.29f1/Unity.app/Contents/MacOS/Unity
 $UNITY -batchmode -quit -projectPath . -executeMethod BlastPuzzle.Editor.ProjectBuilder.Setup
 $UNITY -batchmode -quit -projectPath . -executeMethod BlastPuzzle.Editor.ProjectBuilder.BuildMac
 open Builds/macOS/BloomBlast.app
-
-dotnet test tests-dotnet/Core.Tests.csproj           # rules tests, no Unity needed
-dotnet run -c Release --project tools/LevelLab       # regenerate and re-tune all 50 levels
 ```
 
-`BuildIOS` (Xcode project) and `BuildAndroid` (APK) are there too. Player flags for testing:
-- `-autoplay` lets the bot play.
-- `-reset-progress` starts from a fresh save.
-- `-progress 20,0,10` starts at level 21, given as cleared, stars, tasks.
-- `-capture <dir>` saves frames.
+`BuildIOS` (an Xcode project) and `BuildAndroid` (an APK) work the same way. Handy player flags:
+
+| Flag | Does |
+|---|---|
+| `-autoplay` | the built-in bot plays, presses buttons and spends stars |
+| `-reset-progress` | start from a fresh save |
+| `-progress 20,0,10` | start from a given save: levels cleared, stars, tasks done (here: level 21) |
+| `-capture <dir>` `-capture-seconds 45` | save every frame as a PNG (how the GIF above was made) |
 
 ## Credits
 
-- Art and sounds: [Kenney](https://kenney.nl) (CC0): Puzzle Pack 2, Animal Pack Redux, Foliage
-  Pack, Background Elements Redux, Particle Pack, UI Pack, Interface Sounds.
-- Font: [Fredoka](https://fonts.google.com/specimen/Fredoka) (SIL Open Font License).
-- Game design, code, levels, story and UI: Ceyda Akın.
+- Art and sounds by [Kenney](https://kenney.nl), released as CC0: Puzzle Pack 2, Animal Pack Redux,
+  Foliage Pack, Background Elements Redux, Particle Pack, UI Pack and Interface Sounds.
+- [Fredoka](https://fonts.google.com/specimen/Fredoka) font, SIL Open Font License.
+- Game design, code, levels, story and UI by Ceyda Akın.
