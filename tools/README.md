@@ -4,8 +4,9 @@ Scripts that build the game's content. Run them from the repo root.
 
 | Tool | Run | Makes |
 |---|---|---|
-| `fetch_assets.py` | `python3 tools/fetch_assets.py` (`--list` to browse the packs) | downloads the Kenney CC0 packs into `.cache/kenney` and copies the sprites and sounds the game uses into `Assets/Art`, plus a static Fredoka Bold font |
-| `make_ui.py` | `python3 tools/make_ui.py` | the UI kit (panels, buttons, badges, ribbons, icons), `slices.json`, the tough crate, the board frame and the win rays ([art-and-ui.md](../docs/art-and-ui.md)) |
+| `fetch_assets.py` | `python3 tools/fetch_assets.py` (`--list` to browse the packs) | downloads the Kenney CC0 packs into `.cache/kenney` and copies the sprites and sounds the game uses into `Assets/Art`, plus the fonts (Fredoka Bold for the logo; DM Sans, Young Serif and DM Mono from google/fonts, cut to static instances) |
+| `make_ui.py` | `python3 tools/make_ui.py` | the UI kit (panels, cards, bubbles, pills, the button, icons), `slices.json`, the sky, the prologue panels and journey path, the tough crate, the board frame and the win rays ([art-and-ui.md](../docs/art-and-ui.md)) |
+| `make_characters.py` | `python3 tools/make_characters.py` | Poppy and Hoot's animation frames from `tools/characters/*.svg.template`, one set per mood (needs `rsvg-convert`) |
 | `make_logo.py` | `python3 tools/make_logo.py` | the logo and app icon as SVG and PNG (needs `rsvg-convert` and `fontTools`) |
 | `LevelLab/` | `dotnet run -c Release --project tools/LevelLab` | all 50 `level_NN.json` files and `docs/levels.md`, tuned by 300 simulated games per level ([level-design.md](../docs/level-design.md)) |
 | `publish_web.sh` | `tools/publish_web.sh` (after `ProjectBuilder.BuildWeb`) | pushes `Builds/Web` to the `gh-pages` branch, served at https://ceydaakin.github.io/bloom-blast/ |

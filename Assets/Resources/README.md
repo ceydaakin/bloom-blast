@@ -50,8 +50,11 @@ start if the tasks cost more stars than there are levels.
 
 ```json
 { "areas": [ { "name": "Front Gate", "next": "the veggie beds",
-               "tasks": [ { "name": "Clear the path", "cost": 1 }, ... ] } ] }
+               "beat": "The storm buried the gate. Hoot's apple tree is under the crates.",
+               "tasks": [ { "name": "Clear the path", "cost": 1, "done": "The path is clear!" }, ... ] } ] }
 ```
 
-`next` is how Hoot refers to the following area ("Then the veggie beds!"). Leave it empty for the
-last area.
+- `next` is how Hoot refers to the following area ("Then the veggie beds!"). Leave it empty for the
+  last area.
+- `beat` is the area's part of the story, shown on the journey screen. Required.
+- `done` is the headline of the task-done screen. Required.

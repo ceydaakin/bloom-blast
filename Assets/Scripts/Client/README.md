@@ -7,9 +7,9 @@ asks [Core](../Core/README.md) and shows the answer.
 
 | File | What it is |
 |---|---|
-| `GameController.cs` | the entry point and the only class that knows the screen flow (Home, Level start, Playing, Win or Lose, Tasks). It also runs autoplay, saves and the camera fit |
+| `GameController.cs` | the entry point and the only class that knows the screen flow (Prologue, Home, Journey, Tasks, Task done, Level start, Playing, Win or Lose). It also runs autoplay, saves and the camera fit |
 | `BoardView.cs` | draws a `Board` with sprites and plays a `MoveResult`: gems merging into a rocket, pops, crate damage, bouncy falls, refills, particles, a mask so new gems appear from the top edge, and the wooden frame |
-| `Backdrop.cs` | the hills background (cover-fit to the camera) and drifting clouds |
+| `Backdrop.cs` | the sky backdrop (cover-fit to the camera) and drifting clouds |
 | `CameraShake.cs` | a short shake when a rocket fires |
 | `PointerInput.cs` | one tap per frame from mouse or touch, whichever input backend the project uses |
 | `Tween.cs` | tiny coroutine tweens and easing curves (no DOTween) |
@@ -20,18 +20,23 @@ asks [Core](../Core/README.md) and shows the answer.
 
 | File | Screen |
 |---|---|
-| `HomeScreen.cs` | stars, logo, area progress, the garden with Poppy and Hoot, Level N, the next task |
+| `PrologueScreen.cs` | the storybook opening in three panels (storm, morning, Poppy's promise), shown once on a fresh garden |
+| `HomeScreen.cs` | stars, title, the area card (opens the journey), the garden with Poppy and Hoot, the next task, Play |
+| `JourneyScreen.cs` | the story so far: five areas along a path with their story beats, and a way back to the prologue |
 | `LevelStartScreen.cs` | goals, moves, Poppy's tip, Play |
-| `GameHud.cs` | moves badge, goals panel, Poppy's reactions, pause |
-| `WinScreen.cs` | Hooray!, the star and rays, Poppy's win line, Continue |
-| `LoseScreen.cs` | Out of moves, what was left, Hoot and Poppy, Try again |
-| `TasksScreen.cs` | the area scene, its five tasks and their star costs, Hoot's commentary |
+| `GameHud.cs` | moves card (orange at 5 or fewer), goals card, Poppy's reactions, pause |
+| `WinScreen.cs` | Hooray!, the star and rays, moves left and cleared, Poppy's win line, Continue |
+| `LoseScreen.cs` | So close, what was left, Hoot and Poppy, Try again |
+| `TasksScreen.cs` | the area header with Hoot, its five tasks: done, the next one to plant, or locked |
+| `TaskDoneScreen.cs` | the restored piece popping back into the scene, Hoot's line, what comes next |
 
 Shared pieces:
 - `Ui.cs`: the canvas, layout helpers on the design's 390 x 844 point grid, button hit-testing and
   the pop-in effect.
-- `Widgets.cs`: the star pill, speech bubbles, goal tiles, green buttons, ribbons.
-- `Motion.cs`: bob, pulse, spin and worry.
+- `Widgets.cs`: the star pill, speech bubbles, goal tiles, the orange button, icon buttons, pips.
+- `CharacterView.cs`: Poppy and Hoot. Flips mood frames (blink, glance, talk) and moves the body
+  by mood (bob, hop, shiver, droop).
+- `Motion.cs`: pulse, spin and sway.
 - `GardenScene.cs`: the area diorama. Each task swaps a storm prop for a restored one.
 
 ## Data and words

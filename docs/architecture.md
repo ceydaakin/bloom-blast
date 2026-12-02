@@ -12,7 +12,7 @@ flowchart LR
         BoardText --> Board
     end
     subgraph Client["Client (Unity)"]
-        GameController --> Screens["Home / LevelStart / GameHud / Win / Lose / Tasks"]
+        GameController --> Screens["Prologue / Home / Journey / LevelStart / GameHud / Win / Lose / Tasks / TaskDone"]
         GameController --> BoardView
         Screens --> Ui["Ui kit + Widgets"]
     end
@@ -88,16 +88,23 @@ and redraws.
 
 ```mermaid
 stateDiagram-v2
+    [*] --> Prologue: fresh garden, first launch
     [*] --> Home
+    Prologue --> Home: Let's fix the garden
     Home --> LevelStart: Level N
-    Home --> Tasks: next task button
-    Tasks --> Tasks: spend stars
+    Home --> Journey: area card
+    Journey --> Prologue: Prologue (returns to the journey)
+    Journey --> Home: back
+    Home --> Tasks: next task card
+    Tasks --> TaskDone: Plant (spend stars)
+    TaskDone --> Home: Keep going
     Tasks --> Home: back
     LevelStart --> Playing: Play
     LevelStart --> Home: close
     Playing --> Won: all obstacles cleared
     Playing --> Lost: out of moves
     Playing --> Home: pause
+    Won --> Tasks: Continue, a task is affordable
     Won --> Home: Continue (+1 star on a first win)
     Lost --> Playing: Try again (no popup)
     Lost --> Home: back to the garden
