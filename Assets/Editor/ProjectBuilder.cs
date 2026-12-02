@@ -63,23 +63,42 @@ namespace BlastPuzzle.Editor
             theme.yellow = Load<Sprite>("Assets/Art/Tiles/yellow.png");
             theme.rocket = Load<Sprite>("Assets/Art/Tiles/rocket.png");
             theme.crate = Load<Sprite>("Assets/Art/Tiles/crate.png");
+            theme.crateTough = Load<Sprite>("Assets/Art/Tiles/crate_tough.png");
+            theme.frame = Load<Sprite>("Assets/Art/Tiles/frame.png");
             theme.stone = Load<Sprite>("Assets/Art/Tiles/stone.png");
             theme.cell = Load<Sprite>("Assets/Art/Tiles/cell.png");
             theme.poppy = Load<Sprite>("Assets/Art/Character/poppy.png");
+            theme.hoot = Load<Sprite>("Assets/Art/Character/hoot.png");
             theme.background = Load<Sprite>("Assets/Art/World/background.png");
             theme.cloud1 = Load<Sprite>("Assets/Art/World/cloud1.png");
             theme.cloud2 = Load<Sprite>("Assets/Art/World/cloud2.png");
             theme.treeBare = Load<Sprite>("Assets/Art/World/tree_bare.png");
             theme.treeBloom = Load<Sprite>("Assets/Art/World/tree_bloom.png");
             theme.bush = Load<Sprite>("Assets/Art/World/bush.png");
+            theme.fence = Load<Sprite>("Assets/Art/World/fence.png");
             theme.flowers = new[]
             {
                 Load<Sprite>("Assets/Art/World/flower_red.png"),
                 Load<Sprite>("Assets/Art/World/flower_blue.png"),
                 Load<Sprite>("Assets/Art/World/flower_purple.png"),
             };
+            theme.panel = Load<Sprite>("Assets/Art/UI/panel.png");
+            theme.card = Load<Sprite>("Assets/Art/UI/card.png");
+            theme.goalTile = Load<Sprite>("Assets/Art/UI/goal_tile.png");
             theme.bubble = Load<Sprite>("Assets/Art/UI/bubble.png");
-            theme.node = Load<Sprite>("Assets/Art/UI/node.png");
+            theme.buttonGreen = Load<Sprite>("Assets/Art/UI/btn_green.png");
+            theme.buttonYellow = Load<Sprite>("Assets/Art/UI/btn_yellow.png");
+            theme.badgePink = Load<Sprite>("Assets/Art/UI/badge_pink.png");
+            theme.ribbonPink = Load<Sprite>("Assets/Art/UI/ribbon_pink.png");
+            theme.ribbonPurple = Load<Sprite>("Assets/Art/UI/ribbon_purple.png");
+            theme.track = Load<Sprite>("Assets/Art/UI/track.png");
+            theme.trackFill = Load<Sprite>("Assets/Art/UI/track_fill.png");
+            theme.closeButton = Load<Sprite>("Assets/Art/UI/close.png");
+            theme.iconPause = Load<Sprite>("Assets/Art/UI/icon_pause.png");
+            theme.iconBack = Load<Sprite>("Assets/Art/UI/icon_back.png");
+            theme.iconClose = Load<Sprite>("Assets/Art/UI/icon_close.png");
+            theme.iconCheck = Load<Sprite>("Assets/Art/UI/icon_check.png");
+            theme.rays = Load<Sprite>("Assets/Art/UI/rays.png");
             theme.star = Load<Sprite>("Assets/Art/UI/star.png");
             theme.logo = Load<Sprite>("Assets/Art/UI/logo.png");
             theme.font = Load<Font>("Assets/Art/UI/Fredoka-Bold.ttf");

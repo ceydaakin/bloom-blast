@@ -12,6 +12,8 @@ namespace BlastPuzzle.Client
     public sealed class BoardView : MonoBehaviour
     {
         const float TileFill = 0.88f;      // share of a cell the tile sprite covers
+        const float CellFill = 0.95f;      // soil squares leave a thin gap, like the design's 3 pt grid gap
+        const float FrameMargin = 0.28f;   // wooden frame around the board, in cells
         const float PopTime = 0.16f;
         const float MergeTime = 0.12f;
         const float FallSpeed = 0.07f;     // seconds per cell fallen
@@ -55,6 +57,10 @@ namespace BlastPuzzle.Client
             var maskSize = _theme.cell.bounds.size;
             mask.transform.localScale = new Vector3(_width / maskSize.x, _height / maskSize.y, 1f);
 
+            var frame = MakeSprite("Frame", _theme.frame, _cells, -1);
+            frame.drawMode = SpriteDrawMode.Sliced;
+            frame.size = new Vector2(_width + FrameMargin * 2f, _height + FrameMargin * 2f);
+
             for (var y = 0; y < _height; y++)
                 for (var x = 0; x < _width; x++)
                 {
@@ -62,9 +68,9 @@ namespace BlastPuzzle.Client
                     var bg = MakeSprite("cell", _theme.cell, _cells, 0);
                     bg.color = _theme.cellTint;
                     bg.transform.localPosition = Pos(c);
-                    Fit(bg, 1f);
-                    var kind = board.At(c).Kind;
-                    if (kind != TileKind.Empty) _tiles[c] = MakeTile(kind, c);
+                    Fit(bg, CellFill);
+                    var tile = board.At(c);
+                    if (!tile.IsEmpty) _tiles[c] = MakeTile(tile, c);
                 }
         }
 
@@ -115,6 +121,11 @@ namespace BlastPuzzle.Client
                 if (!_tiles.TryGetValue(d.Cell, out var tile)) continue;
                 if (d.HpLeft > 0)
                 {
+                    // A tough crate cracks: it loses its straps and becomes a plain crate.
+                    tile.sprite = _theme.SpriteFor(new Tile(TileKind.Crate, d.HpLeft));
+                    Fit(tile, TileFill);
+                    audio.PlayOneShot(_theme.crateBreak);
+                    Burst(tile.transform.position, Theme.ParticleColour(TileKind.Crate), 6);
                     Launch(Wiggle(tile.transform));
                     continue;
                 }
@@ -128,7 +139,7 @@ namespace BlastPuzzle.Client
             if (move.RocketSpawned.HasValue)
             {
                 var c = move.RocketSpawned.Value;
-                var rocket = MakeTile(move.Next.At(c).Kind, c);
+                var rocket = MakeTile(move.Next.At(c), c);
                 _tiles[c] = rocket;
                 Launch(ScaleIn(rocket.transform));
             }
@@ -148,7 +159,7 @@ namespace BlastPuzzle.Client
             {
                 spawnRank.TryGetValue(s.Cell.X, out var rank);
                 spawnRank[s.Cell.X] = rank + 1;
-                var tile = MakeTile(s.Kind, s.Cell);
+                var tile = MakeTile(new Tile(s.Kind), s.Cell);
                 var start = Pos(new Cell(s.Cell.X, _height + rank));
                 tile.transform.localPosition = start;
                 _tiles[s.Cell] = tile;
@@ -174,9 +185,10 @@ namespace BlastPuzzle.Client
 
         Vector3 Pos(Cell c) => new Vector3(c.X - (_width - 1) / 2f, c.Y - (_height - 1) / 2f, 0f);
 
-        SpriteRenderer MakeTile(TileKind kind, Cell c)
+        SpriteRenderer MakeTile(Tile tile, Cell c)
         {
-            var sr = MakeSprite(kind.ToString(), _theme.SpriteFor(kind), _tilesRoot, 1);
+            var kind = tile.Kind;
+            var sr = MakeSprite(kind.ToString(), _theme.SpriteFor(tile), _tilesRoot, 1);
             sr.maskInteraction = SpriteMaskInteraction.VisibleInsideMask;
             sr.transform.localPosition = Pos(c);
             Fit(sr, TileFill);

@@ -18,21 +18,40 @@ MonoBehaviour:
   yellow: {fileID: 21300000, guid: e0e1a1327ee374a46a19efcc2a4926a8, type: 3}
   rocket: {fileID: 21300000, guid: cf0d5190ead074679988f09e520a9310, type: 3}
   crate: {fileID: 21300000, guid: f9edb323decfe413fb04529dd32939fc, type: 3}
+  crateTough: {fileID: 21300000, guid: cb10eca55cd284ff391a6ab719b60748, type: 3}
   stone: {fileID: 21300000, guid: f58416249f80c461dbe20f45f935b6ad, type: 3}
   cell: {fileID: 21300000, guid: 51a486de901814a9e96997779e8c922b, type: 3}
+  frame: {fileID: 21300000, guid: aecee66aab72d4aa8b18121ea8c2eaca, type: 3}
   poppy: {fileID: 21300000, guid: 9360bee8cae9f4009ae458a4bde26fb6, type: 3}
+  hoot: {fileID: 21300000, guid: d656349f1a3d240e0816f2841c9c5685, type: 3}
   background: {fileID: 21300000, guid: 7451958166df54ca689f9be21c70e5f8, type: 3}
   cloud1: {fileID: 21300000, guid: 596a3434ddf2c4a26beb987e8c621050, type: 3}
   cloud2: {fileID: 21300000, guid: d37225f0d768349c8ba3963dded5ff55, type: 3}
   treeBare: {fileID: 21300000, guid: a91e417b1305b4120b9acb5c52bd35c8, type: 3}
   treeBloom: {fileID: 21300000, guid: 39025e08a905e4666b686ea0c359653e, type: 3}
   bush: {fileID: 21300000, guid: 526bd40e02bdb4ecb9231c4488adb8b7, type: 3}
+  fence: {fileID: 21300000, guid: f8e61bc9a3b254f8d89b5e1c4533ab8d, type: 3}
   flowers:
   - {fileID: 21300000, guid: 464786070f1e34182b2ea41008e61ba3, type: 3}
   - {fileID: 21300000, guid: 7d78f42270ca6444690992903947a972, type: 3}
   - {fileID: 21300000, guid: ed6e99c93b53542b19a508409d66ae84, type: 3}
+  panel: {fileID: 21300000, guid: ca02b09f826934c18aa579af1b577ca8, type: 3}
+  card: {fileID: 21300000, guid: 496a5508403a54aaebd5b47cd1dcf253, type: 3}
+  goalTile: {fileID: 21300000, guid: a971d4313c10c409e8408b23dcfd3559, type: 3}
   bubble: {fileID: 21300000, guid: 1b35be12ca12448b7926475577ca24c8, type: 3}
-  node: {fileID: 21300000, guid: 2466d655a5af44581862c9ad69f5f3ab, type: 3}
+  buttonGreen: {fileID: 21300000, guid: 0a1842ec6e22f4db09860e6816bd93e2, type: 3}
+  buttonYellow: {fileID: 21300000, guid: fb10be40f21f44433bb2b28d4e91c03e, type: 3}
+  badgePink: {fileID: 21300000, guid: dbbe6333786e142e4addfac4cc9f6023, type: 3}
+  ribbonPink: {fileID: 21300000, guid: 8b73e766d76c9463699dd2038c5f80b2, type: 3}
+  ribbonPurple: {fileID: 21300000, guid: 83ea1ffab585f4e8fb40142f815f4f54, type: 3}
+  track: {fileID: 21300000, guid: 2b25162d7b37148a59f40ec688dbcf24, type: 3}
+  trackFill: {fileID: 21300000, guid: bc8a140c05c9342acbddbe27846a8c4f, type: 3}
+  closeButton: {fileID: 21300000, guid: 52cefa36ff54f4c1eb64b25564af6503, type: 3}
+  iconPause: {fileID: 21300000, guid: e0485591ae35548d381fd252d65f6342, type: 3}
+  iconBack: {fileID: 21300000, guid: e66482bda9bf2470db24f1708adf2cca, type: 3}
+  iconClose: {fileID: 21300000, guid: 1d5fc4be34d5d4aef84e52c6cc510eb0, type: 3}
+  iconCheck: {fileID: 21300000, guid: ec9111d082ca34768956d89eb6e4211b, type: 3}
+  rays: {fileID: 21300000, guid: 233dd6e411e0c4d2a88035571b105fbb, type: 3}
   star: {fileID: 21300000, guid: 581a3eb10d057406d8e9148f2ddb326e, type: 3}
   logo: {fileID: 21300000, guid: 92774df6eba684b56a21e99094ac8fed, type: 3}
   font: {fileID: 12800000, guid: 1c3f7cc88e1924157a4be0ef9178d5c4, type: 3}
@@ -43,6 +62,11 @@ MonoBehaviour:
   invalid: {fileID: 8300000, guid: 0d5e59349d6b64722b2a2d5d3580c7a4, type: 3}
   win: {fileID: 8300000, guid: a2d5e3f41f3b943e9bc8234a2681a0a9, type: 3}
   lose: {fileID: 8300000, guid: acffb855b2e4f4c6f9f4abc25422452b, type: 3}
-  sky: {r: 0.82, g: 0.93, b: 0.98, a: 1}
-  cellTint: {r: 0.72, g: 0.56, b: 0.42, a: 0.92}
-  text: {r: 0.33, g: 0.22, b: 0.15, a: 1}
+  sky: {r: 0.8039216, g: 0.92156863, b: 0.98039216, a: 1}
+  cellTint: {r: 0.8509804, g: 0.7254902, b: 0.56078434, a: 1}
+  ink: {r: 0.3529412, g: 0.22745098, b: 0.14901961, a: 1}
+  inkSoft: {r: 0.5411765, g: 0.41568628, b: 0.32156864, a: 1}
+  greenDark: {r: 0.24313726, g: 0.47843137, b: 0.14901961, a: 1}
+  pinkDark: {r: 0.5411765, g: 0.20784314, b: 0.3254902, a: 1}
+  purpleDark: {r: 0.2901961, g: 0.23137255, b: 0.47058824, a: 1}
+  starYellow: {r: 1, g: 0.8235294, b: 0.24705882, a: 1}

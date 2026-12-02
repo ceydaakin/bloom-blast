@@ -41,11 +41,13 @@ PACKS = {
     },
     "animal-pack-redux": {
         "PNG/Round (outline)/rabbit.png": "Character/poppy.png",
+        "PNG/Round (outline)/owl.png": "Character/hoot.png",          # the worried sidekick
     },
     "background-elements-redux": {
         "Backgrounds/backgroundColorGrass.png": "World/background.png",
         "PNG/Default/cloud1.png": "World/cloud1.png",
         "PNG/Default/cloud3.png": "World/cloud2.png",
+        "PNG/Default/fence.png": "World/fence.png",               # garden task: fix the fence
     },
     "foliage-pack": {
         "PNG/Default size/foliagePack_053.png": "Tiles/stone.png",          # boulder obstacle
@@ -56,9 +58,8 @@ PACKS = {
         "PNG/Default size/foliagePack_041.png": "World/tree_bloom.png",     # patch after it is cleared
         "PNG/Default size/foliagePack_049.png": "World/bush.png",
     },
+    # Panels, buttons and the speech bubble are drawn by tools/make_ui.py from the design tokens.
     "ui-pack": {
-        "PNG/Grey/Default/button_rectangle_depth_flat.png": "UI/bubble.png",
-        "PNG/Yellow/Default/button_round_depth_gloss.png": "UI/node.png",
         "PNG/Yellow/Default/star.png": "UI/star.png",
     },
     "interface-sounds": {

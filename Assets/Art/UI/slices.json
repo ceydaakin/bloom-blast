@@ -1,0 +1,112 @@
+{
+ "items": [
+  {
+   "file": "UI/panel.png",
+   "border": [
+    78,
+    96,
+    78,
+    78
+   ]
+  },
+  {
+   "file": "UI/card.png",
+   "border": [
+    66,
+    78,
+    66,
+    66
+   ]
+  },
+  {
+   "file": "UI/goal_tile.png",
+   "border": [
+    66,
+    66,
+    66,
+    66
+   ]
+  },
+  {
+   "file": "UI/bubble.png",
+   "border": [
+    60,
+    60,
+    60,
+    60
+   ]
+  },
+  {
+   "file": "UI/btn_green.png",
+   "border": [
+    84,
+    105,
+    84,
+    84
+   ]
+  },
+  {
+   "file": "UI/btn_yellow.png",
+   "border": [
+    60,
+    72,
+    60,
+    60
+   ]
+  },
+  {
+   "file": "UI/badge_pink.png",
+   "border": [
+    78,
+    93,
+    78,
+    78
+   ]
+  },
+  {
+   "file": "UI/ribbon_pink.png",
+   "border": [
+    66,
+    66,
+    66,
+    66
+   ]
+  },
+  {
+   "file": "UI/ribbon_purple.png",
+   "border": [
+    66,
+    66,
+    66,
+    66
+   ]
+  },
+  {
+   "file": "UI/track.png",
+   "border": [
+    33,
+    33,
+    33,
+    33
+   ]
+  },
+  {
+   "file": "UI/track_fill.png",
+   "border": [
+    27,
+    27,
+    27,
+    27
+   ]
+  },
+  {
+   "file": "Tiles/frame.png",
+   "border": [
+    40,
+    40,
+    40,
+    40
+   ]
+  }
+ ]
+}

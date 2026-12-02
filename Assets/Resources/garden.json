@@ -1,0 +1,59 @@
+{
+  "areas": [
+    {
+      "name": "Front Gate",
+      "next": "the veggie beds",
+      "tasks": [
+        {"name": "Clear the path", "cost": 1},
+        {"name": "Replant the apple tree", "cost": 2},
+        {"name": "Plant the flower bed", "cost": 2},
+        {"name": "Fix the fence", "cost": 2},
+        {"name": "Paint the gate", "cost": 3}
+      ]
+    },
+    {
+      "name": "Veggie Beds",
+      "next": "the pond",
+      "tasks": [
+        {"name": "Dig the carrot rows", "cost": 1},
+        {"name": "Plant the pear tree", "cost": 2},
+        {"name": "Sow the lettuce", "cost": 2},
+        {"name": "Build the bean fence", "cost": 2},
+        {"name": "Grow the pumpkins", "cost": 3}
+      ]
+    },
+    {
+      "name": "Pond",
+      "next": "the orchard",
+      "tasks": [
+        {"name": "Clean the pond edge", "cost": 1},
+        {"name": "Plant the willow", "cost": 2},
+        {"name": "Bring back the lilies", "cost": 2},
+        {"name": "Fence the frog corner", "cost": 2},
+        {"name": "Light the lanterns", "cost": 3}
+      ]
+    },
+    {
+      "name": "Orchard",
+      "next": "the greenhouse",
+      "tasks": [
+        {"name": "Prune the hedges", "cost": 1},
+        {"name": "Plant the cherry tree", "cost": 2},
+        {"name": "Sow the wildflowers", "cost": 2},
+        {"name": "Mend the orchard fence", "cost": 2},
+        {"name": "Set the picnic table", "cost": 3}
+      ]
+    },
+    {
+      "name": "Greenhouse",
+      "next": "",
+      "tasks": [
+        {"name": "Sweep the glass", "cost": 1},
+        {"name": "Plant the lemon tree", "cost": 2},
+        {"name": "Pot the seedlings", "cost": 2},
+        {"name": "Fix the trellis", "cost": 2},
+        {"name": "Grow the giant sunflower", "cost": 3}
+      ]
+    }
+  ]
+}

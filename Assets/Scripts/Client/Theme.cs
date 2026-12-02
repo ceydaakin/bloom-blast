@@ -14,22 +14,41 @@ namespace BlastPuzzle.Client
         public Sprite yellow;
         public Sprite rocket;
         public Sprite crate;
+        public Sprite crateTough;
         public Sprite stone;
         public Sprite cell;
+        public Sprite frame;
 
         [Header("World")]
         public Sprite poppy;
+        public Sprite hoot;
         public Sprite background;
         public Sprite cloud1;
         public Sprite cloud2;
         public Sprite treeBare;
         public Sprite treeBloom;
         public Sprite bush;
+        public Sprite fence;
         public Sprite[] flowers;
 
-        [Header("UI")]
+        [Header("UI kit (tools/make_ui.py, from the design tokens)")]
+        public Sprite panel;
+        public Sprite card;
+        public Sprite goalTile;
         public Sprite bubble;
-        public Sprite node;
+        public Sprite buttonGreen;
+        public Sprite buttonYellow;
+        public Sprite badgePink;
+        public Sprite ribbonPink;
+        public Sprite ribbonPurple;
+        public Sprite track;
+        public Sprite trackFill;
+        public Sprite closeButton;
+        public Sprite iconPause;
+        public Sprite iconBack;
+        public Sprite iconClose;
+        public Sprite iconCheck;
+        public Sprite rays;
         public Sprite star;
         public Sprite logo;
         public Font font;
@@ -46,9 +65,17 @@ namespace BlastPuzzle.Client
         public AudioClip lose;
 
         [Header("Colours")]
-        public Color sky = new Color(0.82f, 0.93f, 0.98f);
-        public Color cellTint = new Color(0.72f, 0.56f, 0.42f, 0.92f);   // warm soil
-        public Color text = new Color(0.33f, 0.22f, 0.15f);
+        public Color sky = new Color32(0xcd, 0xeb, 0xfa, 0xff);
+        public Color cellTint = new Color32(0xd9, 0xb9, 0x8f, 0xff);
+        public Color ink = new Color32(0x5a, 0x3a, 0x26, 0xff);
+        public Color inkSoft = new Color32(0x8a, 0x6a, 0x52, 0xff);
+        public Color greenDark = new Color32(0x3e, 0x7a, 0x26, 0xff);
+        public Color pinkDark = new Color32(0x8a, 0x35, 0x53, 0xff);
+        public Color purpleDark = new Color32(0x4a, 0x3b, 0x78, 0xff);
+        public Color starYellow = new Color32(0xff, 0xd2, 0x3f, 0xff);
+
+        public Sprite SpriteFor(Tile tile) =>
+            tile.Kind == TileKind.Crate && tile.Hp > 1 ? crateTough : SpriteFor(tile.Kind);
 
         public Sprite SpriteFor(TileKind kind)
         {

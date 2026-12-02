@@ -8,9 +8,9 @@ namespace BlastPuzzle.Client
     [Serializable]
     public sealed class LevelData
     {
-        public string patch;   // garden patch this level restores (shown on the map)
-        public string intro;   // what Poppy says before the level
+        public string intro;   // Poppy's tip on the level start popup
         public string outro;   // what Poppy says after a win
+        public bool hard;      // every 5th level and each area finale (tools/LevelLab Curve)
         public int moves;
         public string[] rows;
 
