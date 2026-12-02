@@ -53,6 +53,20 @@ namespace BlastPuzzle.Tests
         }
 
         [Test]
+        public void New_rocket_falls_into_the_cleared_cell_below_it()
+        {
+            // Tapping the top of the red block makes the rocket there; the cell under it was cleared,
+            // so the rocket falls. The view reads the rocket's kind where it lands (BoardView.Play).
+            var board = B("bg",
+                          "rr",
+                          "rr");
+            var result = board.Tap(new Cell(1, 1), new FixedRandom(TileKind.Yellow) { Horizontal = false });
+            Assert.AreEqual(new Cell(1, 1), result.RocketSpawned);
+            CollectionAssert.Contains(result.Falls, new Fall(new Cell(1, 1), new Cell(1, 0)));
+            Assert.AreEqual(TileKind.RocketV, result.Next.At(new Cell(1, 0)).Kind);
+        }
+
+        [Test]
         public void Horizontal_rocket_clears_its_row_and_damages_obstacles_in_it()
         {
             var board = B("gbg",

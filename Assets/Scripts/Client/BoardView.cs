@@ -139,7 +139,12 @@ namespace BlastPuzzle.Client
             if (move.RocketSpawned.HasValue)
             {
                 var c = move.RocketSpawned.Value;
-                var rocket = MakeTile(move.Next.At(c), c);
+                // The rocket may fall with gravity: read its kind where it lands, not where it was made
+                // (that cell can hold a gem by the end of the move).
+                var landed = c;
+                foreach (var f in move.Falls)
+                    if (f.From == c) landed = f.To;
+                var rocket = MakeTile(move.Next.At(landed), c);
                 _tiles[c] = rocket;
                 Launch(ScaleIn(rocket.transform));
             }
