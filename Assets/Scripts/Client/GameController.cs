@@ -78,7 +78,7 @@ namespace BlastPuzzle.Client
             {
                 if (autoTurn)
                 {
-                    if (AutoPlayer.TryPickMove(_game.Board, out var auto)) StartCoroutine(Play(auto));
+                    if (GreedyBot.TryPickMove(_game.Board, out var auto)) StartCoroutine(Play(auto));
                     return;
                 }
                 if (!PointerInput.TryGetTap(out var screen)) return;

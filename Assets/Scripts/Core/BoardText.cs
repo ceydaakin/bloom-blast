@@ -5,7 +5,8 @@ namespace BlastPuzzle.Core
 {
     /// <summary>
     /// One character per tile, rows listed top first (as on screen). Used by level JSON and tests.
-    /// r g b y = cubes, H V = rockets, c = crate, s = stone, . = empty, ? = random cube (levels only).
+    /// r g b y = cubes, H V = rockets, c = crate, C = tough crate (2 hits), s = stone, . = empty,
+    /// ? = random cube (levels only).
     /// </summary>
     public static class BoardText
     {
@@ -15,6 +16,8 @@ namespace BlastPuzzle.Core
             ['H'] = TileKind.RocketH, ['V'] = TileKind.RocketV,
             ['c'] = TileKind.Crate, ['s'] = TileKind.Stone, ['.'] = TileKind.Empty,
         };
+
+        const char ToughCrate = 'C';
 
         public static Board Parse(params string[] rows) => Parse(rows, null);
 
@@ -38,6 +41,11 @@ namespace BlastPuzzle.Core
                         tiles[y * width + x] = new Tile(rng.NextCube());
                         continue;
                     }
+                    if (symbol == ToughCrate)
+                    {
+                        tiles[y * width + x] = new Tile(TileKind.Crate, 2);
+                        continue;
+                    }
                     if (!Kinds.TryGetValue(symbol, out var kind))
                         throw new ArgumentException($"Unknown tile '{rows[r][x]}' at row {r}, column {x}.");
                     tiles[y * width + x] = kind == TileKind.Empty ? Tile.Empty : new Tile(kind);
@@ -53,7 +61,10 @@ namespace BlastPuzzle.Core
             {
                 var chars = new char[board.Width];
                 for (var x = 0; x < board.Width; x++)
-                    chars[x] = Symbol(board.At(new Cell(x, board.Height - 1 - r)).Kind);
+                {
+                    var tile = board.At(new Cell(x, board.Height - 1 - r));
+                    chars[x] = tile.Kind == TileKind.Crate && tile.Hp > 1 ? ToughCrate : Symbol(tile.Kind);
+                }
                 rows[r] = new string(chars);
             }
             return rows;
