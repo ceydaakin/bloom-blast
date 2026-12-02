@@ -72,19 +72,18 @@ namespace BlastPuzzle.Client
             _lose = new LoseScreen(_ui);
 
             // `-autoplay` plays by itself and `-capture <dir>` records frames: used for the README GIF.
-            _autoPlay = Array.IndexOf(Environment.GetCommandLineArgs(), "-autoplay") >= 0;
+            _autoPlay = LaunchFlags.Has("-autoplay");
             gameObject.AddComponent<DemoCapture>();
         }
 
         void Start()
         {
             Application.targetFrameRate = 60;
-            if (Array.IndexOf(Environment.GetCommandLineArgs(), "-reset-progress") >= 0) PlayerPrefs.DeleteKey(SaveKey);
+            if (LaunchFlags.Has("-reset-progress")) PlayerPrefs.DeleteKey(SaveKey);
             _garden = Garden.Load(PlayerPrefs.GetString(SaveKey, ""));
             // `-progress cleared,stars,tasks` starts from a given save: QA and recordings of later levels.
-            var args = Environment.GetCommandLineArgs();
-            var at = Array.IndexOf(args, "-progress");
-            if (at >= 0 && at + 1 < args.Length) _garden = Garden.Load(args[at + 1]);
+            var progress = LaunchFlags.Value("-progress");
+            if (progress != null) _garden = Garden.Load(progress);
             ShowHome();
         }
 

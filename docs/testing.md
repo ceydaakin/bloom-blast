@@ -4,7 +4,7 @@ Three kinds of checks, from fastest to slowest:
 
 | Check | Runs | Proves |
 |---|---|---|
-| **Unit tests** (38) | `dotnet test` in about 1 s, or Unity's Test Runner | the rules and the star economy |
+| **Unit tests** (39) | `dotnet test` in about 1 s, or Unity's Test Runner | the rules and the star economy |
 | **Level simulation** | `dotnet run --project tools/LevelLab` in about 10 s | every level is beatable, and how hard it is |
 | **Autoplay recording** | the built player with `-autoplay -capture` | the real game flows from screen to screen |
 
@@ -76,6 +76,14 @@ ffmpeg -framerate 15 -start_number 14 -i /tmp/frames/frame_%04d.png \
   -vf "fps=12,scale=300:-1:flags=lanczos,split[a][b];[a]palettegen=max_colors=128[p];[b][p]paletteuse=dither=bayer:bayer_scale=4" \
   docs/demo.gif
 ```
+
+The web build is checked the same way a player would use it. It is served locally
+(`python3 -m http.server` in `Builds/Web`) and driven with Playwright: real clicks on Level, Play and
+the board, with screenshots after each move. That pass caught two bugs the desktop recordings
+missed:
+- The web build started in autoplay. The flags are now read only on desktop (`LaunchFlags`).
+- A rocket that fell with gravity was drawn as a gem. `BoardView` now reads the rocket where it
+  lands, and `New_rocket_falls_into_the_cleared_cell_below_it` pins the Core side.
 
 Frames before 14 are the Unity splash fading out. On macOS the display must be awake for the
 player to render: a locked or sleeping screen stalls the capture at frame 1. Run

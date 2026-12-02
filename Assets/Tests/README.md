@@ -1,6 +1,6 @@
 # Tests
 
-`EditMode/` holds the NUnit tests for [Core](../Scripts/Core/README.md): 38 tests across
+`EditMode/` holds the NUnit tests for [Core](../Scripts/Core/README.md): 39 tests across
 `BoardTests`, `GameTests`, `BotAndToughCrateTests` and `GardenTests`, with `FixedRandom` for scripted
 randomness.
 

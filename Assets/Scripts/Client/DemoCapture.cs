@@ -1,4 +1,3 @@
-using System;
 using System.IO;
 using UnityEngine;
 
@@ -19,17 +18,14 @@ namespace BlastPuzzle.Client
 
         void Awake()
         {
-            var args = Environment.GetCommandLineArgs();
-            var i = Array.IndexOf(args, "-capture");
-            if (i < 0 || i + 1 >= args.Length)
+            _dir = LaunchFlags.Value("-capture");
+            if (_dir == null)
             {
                 enabled = false;
                 return;
             }
-            _dir = args[i + 1];
             Directory.CreateDirectory(_dir);
-            var s = Array.IndexOf(args, "-capture-seconds");
-            if (s >= 0 && s + 1 < args.Length && float.TryParse(args[s + 1], out var seconds)) _seconds = seconds;
+            if (float.TryParse(LaunchFlags.Value("-capture-seconds"), out var seconds)) _seconds = seconds;
             // Fixed timestep so the recording is smooth however slow the disk writes are.
             Time.captureDeltaTime = FrameStep;
         }

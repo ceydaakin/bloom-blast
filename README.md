@@ -4,6 +4,10 @@
 Blast gems, break the storm's crates and boulders, and bring a bunny's garden back to life.</p>
 
 <p align="center">
+<a href="https://ceydaakin.github.io/bloom-blast/"><b>▶ Play it in your browser</b></a>
+</p>
+
+<p align="center">
 <img src="docs/demo.gif" alt="Gameplay: home, level start, playing, win, garden task" width="300">
 </p>
 
@@ -99,7 +103,7 @@ then the next level eases off again so you can breathe.
 - **The rules are plain C#** (`Assets/Scripts/Core`): no `UnityEngine` reference, immutable `Board`
   and `Game`, and randomness behind an `IRandom` seam. A tap returns a `MoveResult` describing every
   change, and the Unity side only animates it.
-- **38 tests** run both in Unity's Test Runner and on plain .NET (`dotnet test`), so CI checks the
+- **39 tests** run both in Unity's Test Runner and on plain .NET (`dotnet test`), so CI checks the
   rules without a Unity license. Each guard was checked by breaking it on purpose and watching its
   test fail.
 - **Levels are tuned by simulation.** `tools/LevelLab` plays each level 300 times with the built-in
@@ -131,7 +135,11 @@ Each code folder has its own README too: [Core](Assets/Scripts/Core/README.md),
 
 ## Run it
 
-You need **Unity 6000.3.29f1** (Unity 6.3 LTS). Open the folder in Unity Hub and press **Play**.
+The quickest way: **[play the web build](https://ceydaakin.github.io/bloom-blast/)** (desktop or
+mobile browser, about 13 MB).
+
+To build it yourself, you need **Unity 6000.3.29f1** (Unity 6.3 LTS). Open the folder in Unity Hub
+and press **Play**.
 
 Or build from the terminal:
 
@@ -144,7 +152,9 @@ $UNITY -batchmode -quit -projectPath . -executeMethod BlastPuzzle.Editor.Project
 open Builds/macOS/BloomBlast.app
 ```
 
-`BuildIOS` (an Xcode project) and `BuildAndroid` (an APK) work the same way. Handy player flags:
+`BuildIOS` (an Xcode project), `BuildAndroid` (an APK) and `BuildWeb` (the browser demo) work the
+same way. `tools/publish_web.sh` puts the web build on GitHub Pages. Handy player flags (desktop
+builds only; the web build always starts as a normal game):
 
 | Flag | Does |
 |---|---|

@@ -40,6 +40,21 @@ namespace BlastPuzzle.Editor
         [MenuItem("Blast Puzzle/Build Android (APK)")]
         public static void BuildAndroid() => Build(BuildTarget.Android, "Builds/Android/BloomBlast.apk");
 
+        /// <summary>
+        /// The browser demo. Gzip with decompression fallback, so the files play from any static host
+        /// (GitHub Pages, itch.io) without server headers; Unity's docs trade a larger loader for that:
+        /// https://docs.unity.com/en-us/engine/6000.6/manual/platform-specific/webgl/building-distribution/deploying
+        /// </summary>
+        [MenuItem("Blast Puzzle/Build Web (browser demo)")]
+        public static void BuildWeb()
+        {
+            PlayerSettings.WebGL.compressionFormat = WebGLCompressionFormat.Gzip;
+            PlayerSettings.WebGL.decompressionFallback = true;
+            PlayerSettings.defaultWebScreenWidth = 405;    // a phone-shaped 9:16 canvas on desktop
+            PlayerSettings.defaultWebScreenHeight = 720;
+            Build(BuildTarget.WebGL, "Builds/Web");
+        }
+
         static Theme CreateTheme()
         {
             Directory.CreateDirectory("Assets/Settings");

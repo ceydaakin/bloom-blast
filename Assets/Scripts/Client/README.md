@@ -14,6 +14,7 @@ asks [Core](../Core/README.md) and shows the answer.
 | `PointerInput.cs` | one tap per frame from mouse or touch, whichever input backend the project uses |
 | `Tween.cs` | tiny coroutine tweens and easing curves (no DOTween) |
 | `DemoCapture.cs` | `-capture <dir>`: saves frames for the README GIF |
+| `LaunchFlags.cs` | reads the QA flags (`-autoplay`, `-progress`, ...). It ignores them in the browser, so the web demo always starts as a normal game |
 
 ## Screens (built in code from the design mockups)
 
