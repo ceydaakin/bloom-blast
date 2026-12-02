@@ -8,7 +8,7 @@ Blast gems, break the storm's crates and boulders, and bring a bunny's garden ba
 </p>
 
 <p align="center">
-<img src="docs/demo.gif" alt="Gameplay: home, level start, playing, win, garden task" width="300">
+<img src="docs/demo.gif" alt="Gameplay: prologue, journey, home, level start, playing, win, garden task" width="300">
 </p>
 
 <p align="center">
