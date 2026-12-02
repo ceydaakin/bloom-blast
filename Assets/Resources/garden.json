@@ -3,56 +3,61 @@
     {
       "name": "Front Gate",
       "next": "the veggie beds",
+      "beat": "The storm buried the gate. Hoot's apple tree is under the crates.",
       "tasks": [
-        {"name": "Clear the path", "cost": 1},
-        {"name": "Replant the apple tree", "cost": 2},
-        {"name": "Plant the flower bed", "cost": 2},
-        {"name": "Fix the fence", "cost": 2},
-        {"name": "Paint the gate", "cost": 3}
+        {"name": "Clear the path", "cost": 1, "done": "The path is clear!"},
+        {"name": "Replant the apple tree", "cost": 2, "done": "The apple tree is back!"},
+        {"name": "Plant the flower bed", "cost": 2, "done": "The flower bed is planted!"},
+        {"name": "Fix the fence", "cost": 2, "done": "The fence stands again!"},
+        {"name": "Paint the gate", "cost": 3, "done": "The gate is painted!"}
       ]
     },
     {
       "name": "Veggie Beds",
       "next": "the pond",
+      "beat": "Boulders in every row, and the scarecrow is buried somewhere.",
       "tasks": [
-        {"name": "Dig the carrot rows", "cost": 1},
-        {"name": "Plant the pear tree", "cost": 2},
-        {"name": "Sow the lettuce", "cost": 2},
-        {"name": "Build the bean fence", "cost": 2},
-        {"name": "Grow the pumpkins", "cost": 3}
+        {"name": "Dig the carrot rows", "cost": 1, "done": "The carrot rows are dug!"},
+        {"name": "Plant the pear tree", "cost": 2, "done": "The pear tree is planted!"},
+        {"name": "Sow the lettuce", "cost": 2, "done": "The lettuce is sown!"},
+        {"name": "Build the bean fence", "cost": 2, "done": "The bean fence is up!"},
+        {"name": "Grow the pumpkins", "cost": 3, "done": "The pumpkins are growing!"}
       ]
     },
     {
       "name": "Pond",
       "next": "the orchard",
+      "beat": "Soggy crates in the water. The frogs can't get home.",
       "tasks": [
-        {"name": "Clean the pond edge", "cost": 1},
-        {"name": "Plant the willow", "cost": 2},
-        {"name": "Bring back the lilies", "cost": 2},
-        {"name": "Fence the frog corner", "cost": 2},
-        {"name": "Light the lanterns", "cost": 3}
+        {"name": "Clean the pond edge", "cost": 1, "done": "The pond edge is clean!"},
+        {"name": "Plant the willow", "cost": 2, "done": "The willow is planted!"},
+        {"name": "Bring back the lilies", "cost": 2, "done": "The lilies are back!"},
+        {"name": "Fence the frog corner", "cost": 2, "done": "The frogs have a corner!"},
+        {"name": "Light the lanterns", "cost": 3, "done": "The lanterns are lit!"}
       ]
     },
     {
       "name": "Orchard",
       "next": "the greenhouse",
+      "beat": "Tangled trees, and the picnic table is in pieces.",
       "tasks": [
-        {"name": "Prune the hedges", "cost": 1},
-        {"name": "Plant the cherry tree", "cost": 2},
-        {"name": "Sow the wildflowers", "cost": 2},
-        {"name": "Mend the orchard fence", "cost": 2},
-        {"name": "Set the picnic table", "cost": 3}
+        {"name": "Prune the hedges", "cost": 1, "done": "The hedges are trimmed!"},
+        {"name": "Plant the cherry tree", "cost": 2, "done": "The cherry tree is planted!"},
+        {"name": "Sow the wildflowers", "cost": 2, "done": "Wildflowers everywhere!"},
+        {"name": "Mend the orchard fence", "cost": 2, "done": "The orchard fence is mended!"},
+        {"name": "Set the picnic table", "cost": 3, "done": "The picnic table is set!"}
       ]
     },
     {
       "name": "Greenhouse",
       "next": "",
+      "beat": "Broken glass, and a giant sunflower seed to find.",
       "tasks": [
-        {"name": "Sweep the glass", "cost": 1},
-        {"name": "Plant the lemon tree", "cost": 2},
-        {"name": "Pot the seedlings", "cost": 2},
-        {"name": "Fix the trellis", "cost": 2},
-        {"name": "Grow the giant sunflower", "cost": 3}
+        {"name": "Sweep the glass", "cost": 1, "done": "The glass sparkles!"},
+        {"name": "Plant the lemon tree", "cost": 2, "done": "The lemon tree is planted!"},
+        {"name": "Pot the seedlings", "cost": 2, "done": "The seedlings are potted!"},
+        {"name": "Fix the trellis", "cost": 2, "done": "The trellis is fixed!"},
+        {"name": "Grow the giant sunflower", "cost": 3, "done": "The giant sunflower blooms!"}
       ]
     }
   ]

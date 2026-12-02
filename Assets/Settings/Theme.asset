@@ -22,9 +22,59 @@ MonoBehaviour:
   stone: {fileID: 21300000, guid: f58416249f80c461dbe20f45f935b6ad, type: 3}
   cell: {fileID: 21300000, guid: 51a486de901814a9e96997779e8c922b, type: 3}
   frame: {fileID: 21300000, guid: aecee66aab72d4aa8b18121ea8c2eaca, type: 3}
-  poppy: {fileID: 21300000, guid: 9360bee8cae9f4009ae458a4bde26fb6, type: 3}
-  hoot: {fileID: 21300000, guid: d656349f1a3d240e0816f2841c9c5685, type: 3}
-  background: {fileID: 21300000, guid: 7451958166df54ca689f9be21c70e5f8, type: 3}
+  poppyFrames:
+  - {fileID: 21300000, guid: 5f39143acafe947c58984b844ee2ac33, type: 3}
+  - {fileID: 21300000, guid: 2e0f0fa44530746e6932cb40d921cda0, type: 3}
+  - {fileID: 21300000, guid: e8d0b1c5883e448c6a9ea8a9c4c16e20, type: 3}
+  - {fileID: 21300000, guid: 8842fc3e600ae4d24988c3aec6181e07, type: 3}
+  - {fileID: 0}
+  - {fileID: 21300000, guid: 0126b3635d042447d8e933d3c2978a1b, type: 3}
+  - {fileID: 21300000, guid: 04638cf0d28af4f23ad4b00c886c2c18, type: 3}
+  - {fileID: 21300000, guid: d3e9b39e6861f4f218cb359952df89fe, type: 3}
+  - {fileID: 21300000, guid: 34679415c47fb45748ec0a858a884331, type: 3}
+  - {fileID: 21300000, guid: d716c98ba296a4578823e65864d3af6e, type: 3}
+  - {fileID: 21300000, guid: 4659a62feeebc4c7e90f6247962576cc, type: 3}
+  - {fileID: 21300000, guid: 15595c4aba1c74a37978194f14d63ba1, type: 3}
+  - {fileID: 21300000, guid: 2254c9d170db5489496f178daf4d19ba, type: 3}
+  - {fileID: 21300000, guid: 80cc06f695a664388b1f29f02e51c7cc, type: 3}
+  - {fileID: 21300000, guid: 36c0e9cb3e6f0411dac4c56d0563c507, type: 3}
+  - {fileID: 21300000, guid: 6c25982f4818d4a86a63c59e9575d51e, type: 3}
+  - {fileID: 21300000, guid: 2c38840a38a38487da4431dcda5cf9ea, type: 3}
+  - {fileID: 21300000, guid: 538a4ab33a5244911bdd8c66a7809ea7, type: 3}
+  - {fileID: 21300000, guid: 176e97af917314cb1928842c5efa45b7, type: 3}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  hootFrames:
+  - {fileID: 21300000, guid: 9dc21e2dd29ec40d58116004178e1465, type: 3}
+  - {fileID: 21300000, guid: c419b8f0074614c1681d867d3be30e98, type: 3}
+  - {fileID: 21300000, guid: 74d54928179d94f928fc3ef04d5c89c0, type: 3}
+  - {fileID: 21300000, guid: 327b32d1a3f1d4fa88d391269e44ee97, type: 3}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 21300000, guid: 4887a4607588f40cfb1257d88dc8a81c, type: 3}
+  - {fileID: 21300000, guid: 4ca192ca6328844728cb5bc682434492, type: 3}
+  - {fileID: 21300000, guid: f51cf9a8c9c074c4690a0e2c3d7fd5bf, type: 3}
+  - {fileID: 21300000, guid: 6b5908ea3f7c3404895e3d94c4a3c7b0, type: 3}
+  - {fileID: 0}
+  - {fileID: 21300000, guid: 93a61a08c94c84488a756901ea792b8a, type: 3}
+  - {fileID: 21300000, guid: ed0ec6370e63a41afb91b92dd749429a, type: 3}
+  - {fileID: 21300000, guid: d08c45a9692c340519fa5a891af51e8d, type: 3}
+  - {fileID: 21300000, guid: 1aeeece9806344277be180d1ca4c6015, type: 3}
+  - {fileID: 0}
+  backdrop: {fileID: 21300000, guid: c7e4f7378b5d14e00a172f482ce77ab0, type: 3}
   cloud1: {fileID: 21300000, guid: 596a3434ddf2c4a26beb987e8c621050, type: 3}
   cloud2: {fileID: 21300000, guid: d37225f0d768349c8ba3963dded5ff55, type: 3}
   treeBare: {fileID: 21300000, guid: a91e417b1305b4120b9acb5c52bd35c8, type: 3}
@@ -35,26 +85,41 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 464786070f1e34182b2ea41008e61ba3, type: 3}
   - {fileID: 21300000, guid: 7d78f42270ca6444690992903947a972, type: 3}
   - {fileID: 21300000, guid: ed6e99c93b53542b19a508409d66ae84, type: 3}
+  storm: {fileID: 21300000, guid: ad8fbb4915d9a4f04b639d96089b76a1, type: 3}
+  stormTree: {fileID: 21300000, guid: 7da30b9903b5f44f0aff09b25ac04e2c, type: 3}
+  morning: {fileID: 21300000, guid: abc3acbc63e3a46f7b4f634f7f627e84, type: 3}
+  sunrise: {fileID: 21300000, guid: 11225d7b1dfe5499b85e9efa97cbd0c0, type: 3}
+  rain: {fileID: 21300000, guid: c206b0d2724a744d5a04c815a3578a7f, type: 3}
+  journeyPath: {fileID: 21300000, guid: da4b8da986b3f4c1ab620eac128433f4, type: 3}
   panel: {fileID: 21300000, guid: ca02b09f826934c18aa579af1b577ca8, type: 3}
   card: {fileID: 21300000, guid: 496a5508403a54aaebd5b47cd1dcf253, type: 3}
-  goalTile: {fileID: 21300000, guid: a971d4313c10c409e8408b23dcfd3559, type: 3}
+  tile: {fileID: 21300000, guid: 42d69e78cb5094023ad0946bde48d190, type: 3}
   bubble: {fileID: 21300000, guid: 1b35be12ca12448b7926475577ca24c8, type: 3}
-  buttonGreen: {fileID: 21300000, guid: 0a1842ec6e22f4db09860e6816bd93e2, type: 3}
-  buttonYellow: {fileID: 21300000, guid: fb10be40f21f44433bb2b28d4e91c03e, type: 3}
-  badgePink: {fileID: 21300000, guid: dbbe6333786e142e4addfac4cc9f6023, type: 3}
-  ribbonPink: {fileID: 21300000, guid: 8b73e766d76c9463699dd2038c5f80b2, type: 3}
-  ribbonPurple: {fileID: 21300000, guid: 83ea1ffab585f4e8fb40142f815f4f54, type: 3}
-  track: {fileID: 21300000, guid: 2b25162d7b37148a59f40ec688dbcf24, type: 3}
-  trackFill: {fileID: 21300000, guid: bc8a140c05c9342acbddbe27846a8c4f, type: 3}
-  closeButton: {fileID: 21300000, guid: 52cefa36ff54f4c1eb64b25564af6503, type: 3}
+  bubbleCream: {fileID: 21300000, guid: bafacdd15803d460ba41f623fa1267f6, type: 3}
+  pill: {fileID: 21300000, guid: d797fd474f8ca4e5f9fa4cf07a3a367c, type: 3}
+  button: {fileID: 21300000, guid: 760a2c04c34d54e76851884c8b85e06d, type: 3}
+  pillDark: {fileID: 21300000, guid: e3c6368be99674367b9828b987ce9481, type: 3}
+  pillOutline: {fileID: 21300000, guid: 46db8c76e8b7e4c1b8914ad0edf0dd93, type: 3}
+  pip: {fileID: 21300000, guid: d1c6301e7ef124a20bbd30d561e1659a, type: 3}
+  scene: {fileID: 21300000, guid: d06a7b4fb4b1f41d48c035b56471d4fd, type: 3}
+  shadow: {fileID: 21300000, guid: 50ea936dac1e34d90be7fa27aa5d315e, type: 3}
+  halo: {fileID: 21300000, guid: edc622a6546d34981b27afc96d98f456, type: 3}
+  disc: {fileID: 21300000, guid: 6f156a4559661453282b033ac48f03ae, type: 3}
   iconPause: {fileID: 21300000, guid: e0485591ae35548d381fd252d65f6342, type: 3}
   iconBack: {fileID: 21300000, guid: e66482bda9bf2470db24f1708adf2cca, type: 3}
   iconClose: {fileID: 21300000, guid: 1d5fc4be34d5d4aef84e52c6cc510eb0, type: 3}
   iconCheck: {fileID: 21300000, guid: ec9111d082ca34768956d89eb6e4211b, type: 3}
+  iconLock: {fileID: 21300000, guid: 90a1d82a987f846a7b91c91ff33bdacd, type: 3}
+  iconMoves: {fileID: 21300000, guid: 0f9c075dd299a40cfa6c9504d4b190dd, type: 3}
   rays: {fileID: 21300000, guid: 233dd6e411e0c4d2a88035571b105fbb, type: 3}
   star: {fileID: 21300000, guid: 581a3eb10d057406d8e9148f2ddb326e, type: 3}
-  logo: {fileID: 21300000, guid: 92774df6eba684b56a21e99094ac8fed, type: 3}
-  font: {fileID: 12800000, guid: 1c3f7cc88e1924157a4be0ef9178d5c4, type: 3}
+  starWhite: {fileID: 21300000, guid: 2ebe70ef07ff14e248e12941513de2c5, type: 3}
+  starBig: {fileID: 21300000, guid: d25f7bf9839484224b92357bc84c137f, type: 3}
+  sans: {fileID: 12800000, guid: 866fdeb36ce674f628ca546f7ce25078, type: 3}
+  sansSemiBold: {fileID: 12800000, guid: a016dce0bf2684c8bb4086010d71af51, type: 3}
+  sansBold: {fileID: 12800000, guid: 5391f5176621c41759b467494bc75d29, type: 3}
+  serif: {fileID: 12800000, guid: 3c95a3bced499457c8cc59993d797a18, type: 3}
+  mono: {fileID: 12800000, guid: 9169a4319dea246b995fe469b56e52fc, type: 3}
   particleMaterial: {fileID: 2100000, guid: 20e144fa1f7ce46d797ee9a59f1e5ff4, type: 2}
   pop: {fileID: 8300000, guid: 81ccb18b2c9dd4828899787950a8a19d, type: 3}
   rocketSound: {fileID: 8300000, guid: ed959dd5dff514b2abd6050eb5bdada2, type: 3}
@@ -63,10 +128,9 @@ MonoBehaviour:
   win: {fileID: 8300000, guid: a2d5e3f41f3b943e9bc8234a2681a0a9, type: 3}
   lose: {fileID: 8300000, guid: acffb855b2e4f4c6f9f4abc25422452b, type: 3}
   sky: {r: 0.8039216, g: 0.92156863, b: 0.98039216, a: 1}
-  cellTint: {r: 0.8509804, g: 0.7254902, b: 0.56078434, a: 1}
   ink: {r: 0.3529412, g: 0.22745098, b: 0.14901961, a: 1}
-  inkSoft: {r: 0.5411765, g: 0.41568628, b: 0.32156864, a: 1}
-  greenDark: {r: 0.24313726, g: 0.47843137, b: 0.14901961, a: 1}
-  pinkDark: {r: 0.5411765, g: 0.20784314, b: 0.3254902, a: 1}
-  purpleDark: {r: 0.2901961, g: 0.23137255, b: 0.47058824, a: 1}
-  starYellow: {r: 1, g: 0.8235294, b: 0.24705882, a: 1}
+  muted: {r: 0.41960785, g: 0.39215687, b: 0.34117648, a: 1}
+  cream: {r: 0.9843137, g: 0.9411765, b: 0.8627451, a: 1}
+  orange: {r: 0.9529412, g: 0.27450982, b: 0.07058824, a: 1}
+  cellLight: {r: 0.9647059, g: 0.9254902, b: 0.84705883, a: 1}
+  cellDark: {r: 0.9372549, g: 0.8862745, b: 0.78431374, a: 1}

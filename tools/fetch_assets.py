@@ -39,12 +39,7 @@ PACKS = {
         "PNG (Transparent)/spark_01.png": "Particles/spark.png",
         "PNG (Transparent)/smoke_01.png": "Particles/smoke.png",
     },
-    "animal-pack-redux": {
-        "PNG/Round (outline)/rabbit.png": "Character/poppy.png",
-        "PNG/Round (outline)/owl.png": "Character/hoot.png",          # the worried sidekick
-    },
     "background-elements-redux": {
-        "Backgrounds/backgroundColorGrass.png": "World/background.png",
         "PNG/Default/cloud1.png": "World/cloud1.png",
         "PNG/Default/cloud3.png": "World/cloud2.png",
         "PNG/Default/fence.png": "World/fence.png",               # garden task: fix the fence
@@ -58,10 +53,7 @@ PACKS = {
         "PNG/Default size/foliagePack_041.png": "World/tree_bloom.png",     # patch after it is cleared
         "PNG/Default size/foliagePack_049.png": "World/bush.png",
     },
-    # Panels, buttons and the speech bubble are drawn by tools/make_ui.py from the design tokens.
-    "ui-pack": {
-        "PNG/Yellow/Default/star.png": "UI/star.png",
-    },
+    # Panels, buttons, icons and the star are drawn by tools/make_ui.py from the design tokens.
     "interface-sounds": {
         "Audio/drop_002.ogg": "Audio/pop.ogg",
         "Audio/glass_002.ogg": "Audio/rocket.ogg",
@@ -117,9 +109,23 @@ def download(slug: str) -> Path:
     return zip_path
 
 
-# Google Fonts (SIL Open Font License): Fredoka, a rounded face for the logo and the in-game text.
-# The repo ships a variable font; fetch_fonts() pins a static Bold instance Unity can use directly.
-FREDOKA = "https://raw.githubusercontent.com/google/fonts/main/ofl/fredoka/"
+# Google Fonts (SIL Open Font License). Fredoka draws the logo and app icon; the in-game UI uses the
+# design system's faces: DM Sans (text), Young Serif (titles and numbers), DM Mono (small caps labels).
+# Variable fonts are pinned to static instances, because Unity's Text renders a variable font's
+# default instance only.
+GOOGLE_FONTS = "https://raw.githubusercontent.com/google/fonts/main/ofl/"
+
+# family folder -> (file in the repo, {static output name: axis values}, licence name)
+FONTS = {
+    "fredoka": ("Fredoka[wdth,wght].ttf", {"Fredoka-Bold.ttf": {"wght": 700, "wdth": 100}}, "Fredoka-OFL.txt"),
+    "dmsans": ("DMSans[opsz,wght].ttf", {
+        "DMSans-Regular.ttf": {"wght": 400, "opsz": 14},
+        "DMSans-SemiBold.ttf": {"wght": 600, "opsz": 14},
+        "DMSans-Bold.ttf": {"wght": 700, "opsz": 14},
+    }, "DMSans-OFL.txt"),
+    "youngserif": ("YoungSerif-Regular.ttf", {"YoungSerif-Regular.ttf": None}, "YoungSerif-OFL.txt"),
+    "dmmono": ("DMMono-Medium.ttf", {"DMMono-Medium.ttf": None}, "DMMono-OFL.txt"),
+}
 
 
 def fetch_fonts() -> None:
@@ -127,16 +133,23 @@ def fetch_fonts() -> None:
     from fontTools.varLib.instancer import instantiateVariableFont
 
     CACHE.mkdir(parents=True, exist_ok=True)
-    variable = CACHE / "Fredoka-variable.ttf"
-    if not variable.exists():
-        variable.write_bytes(http_get(FREDOKA + urllib.request.quote("Fredoka[wdth,wght].ttf")))
-    out = ART / "UI" / "Fredoka-Bold.ttf"
-    out.parent.mkdir(parents=True, exist_ok=True)
-    instantiateVariableFont(TTFont(str(variable)), {"wght": 700, "wdth": 100}).save(str(out))
-    licence = ART / "Licenses" / "Fredoka-OFL.txt"
-    licence.parent.mkdir(parents=True, exist_ok=True)
-    licence.write_bytes(http_get(FREDOKA + "OFL.txt"))
-    print("fredoka: static Bold instance written")
+    for family, (source, outputs, licence_name) in FONTS.items():
+        cached = CACHE / f"{family}-{source.replace('[', '_').replace(']', '_').replace(',', '_')}"
+        if not cached.exists():
+            cached.write_bytes(http_get(GOOGLE_FONTS + family + "/" + urllib.request.quote(source)))
+        for name, axes in outputs.items():
+            out = ART / "UI" / name
+            out.parent.mkdir(parents=True, exist_ok=True)
+            if out.exists():
+                continue   # keep shipped fonts byte-identical; delete one to regenerate it
+            if axes is None:
+                shutil.copyfile(cached, out)
+            else:
+                instantiateVariableFont(TTFont(str(cached)), axes).save(str(out))
+        licence = ART / "Licenses" / licence_name
+        licence.parent.mkdir(parents=True, exist_ok=True)
+        licence.write_bytes(http_get(GOOGLE_FONTS + family + "/OFL.txt"))
+        print(f"{family}: {', '.join(outputs)} written")
 
 
 def main() -> None:

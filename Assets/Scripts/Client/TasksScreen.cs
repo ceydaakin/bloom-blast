@@ -6,13 +6,12 @@ using UnityEngine.UI;
 namespace BlastPuzzle.Client
 {
     /// <summary>
-    /// Design screen 6, Garden tasks: the area scene, its five tasks in order and what each costs.
-    /// Spending stars on the next task restores a piece of the scene right away; Hoot says what is left.
+    /// Garden tasks: the area under its sky with Hoot fretting, its five tasks in order and what each
+    /// costs. The next task is the one orange button; the rest are done or locked.
     /// </summary>
     public sealed class TasksScreen
     {
-        static readonly Color SceneTint = new Color32(0xbf, 0xe6, 0xc8, 0xff);
-        static readonly Color Grass = new Color32(0x7c, 0xc0, 0x4b, 0xff);
+        const float HeaderHeight = 252f;
 
         readonly Ui _ui;
         readonly RectTransform _layer;
@@ -25,72 +24,76 @@ namespace BlastPuzzle.Client
 
         public void Hide() => _layer.gameObject.SetActive(false);
 
-        /// <param name="onTask">called with the cost when the player taps the next task's star button</param>
-        public void Show(GardenBook book, Garden garden, string hootLine, int justDone, Action<int> onTask, Action onBack)
+        /// <param name="onTask">called with the cost when the player taps the next task's button</param>
+        public void Show(GardenBook book, Garden garden, string hootLine, Action<int> onTask, Action onBack)
         {
             _ui.Clear(_layer);
             _layer.gameObject.SetActive(true);
             var t = _ui.Theme;
+            Widgets.Page(_ui, _layer, t.cream);
 
-            // The area being restored; once its last task is done, keep showing it in full bloom.
-            var showing = justDone >= 0 ? justDone : garden.TasksDone;
-            var (areaIndex, _) = book.Locate(showing);
+            var (areaIndex, _) = book.Locate(garden.TasksDone);
             var area = book.areas[areaIndex];
-            var first = 0;
-            for (var a = 0; a < areaIndex; a++) first += book.areas[a].tasks.Length;
+            var first = book.FirstTaskOf(areaIndex);
             var doneHere = Mathf.Clamp(garden.TasksDone - first, 0, area.tasks.Length);
 
-            var back = Widgets.IconButton(_ui, _layer, t.iconBack, onBack);
-            Ui.Top(back.rectTransform, 16, 18, 48, 52);
-            var title = _ui.Label(_layer, area.name, 26, Color.white);
-            Ui.Ink(title, t.ink, 2f, 3f);
-            Ui.Top(title.rectTransform, 70, 22, 220, 40);
-            Widgets.StarPill(_ui, _layer, 290, 18, garden.Stars);
+            var header = Ui.Top(Ui.New("Header", _layer), 0, 0, Ui.DesignWidth, HeaderHeight);
+            header.gameObject.AddComponent<RectMask2D>();
+            var sky = _ui.Image(header, t.scene, "Sky");
+            sky.preserveAspect = false;
+            Ui.Stretch(sky.rectTransform);
+            var finished = doneHere == area.tasks.Length;
+            Widgets.Character(_ui, Ui.In(Ui.New("Hoot", header), 262, 136, 88, 97), Who.Hoot, finished ? Mood.Happy : Mood.Worried);
 
-            var card = Ui.Top(_ui.Image(_layer, t.card, "Scene").rectTransform, 16, 86, 358, 250);
-            card.GetComponent<Image>().color = SceneTint;
-            var inner = Ui.In(Ui.New("Inner", card), 4, 4, 350, 236);
-            inner.gameObject.AddComponent<RectMask2D>();
-            var grass = _ui.Image(inner, null, "Grass");
-            grass.color = Grass;
-            var g = grass.rectTransform;
-            g.anchorMin = Vector2.zero;
-            g.anchorMax = new Vector2(1f, 0f);
-            g.pivot = new Vector2(0.5f, 0f);
-            g.sizeDelta = new Vector2(0, 26);
-            var sceneBox = Ui.In(Ui.New("Props", inner), 0, 0, 350, 236);
-            GardenScene.Build(_ui, sceneBox, doneHere, justDone >= 0 ? justDone - first : -1);
-            Ui.In(Widgets.Character(_ui, inner, t.poppy, "Poppy").rectTransform, 150, 130, 76, 76);
+            Ui.Top(Widgets.IconButton(_ui, _layer, t.iconBack, onBack).rectTransform, 16, 20, 44, 44);
+            Widgets.StarPill(_ui, _layer, Ui.DesignWidth - 20, 20, garden.Stars, alignRight: true);
+            _ui.LabelIn(header, $"AREA {areaIndex + 1} OF {book.areas.Length}", 12, t.muted, 20, 80, 200, 18, TextAnchor.MiddleLeft, Ui.Face.Mono);
+            _ui.LabelIn(header, area.name, 40, t.ink, 20, 98, 300, 48, TextAnchor.MiddleLeft, Ui.Face.Serif);
+            var bubble = Ui.In(Ui.New("HootSays", header), 20, 154, 232, 74);
+            Widgets.Bubble(_ui, bubble, "Hoot", hootLine, 14, cream: true);
+            _ui.PopIn(bubble, 0.35f, 0.2f);
+
+            Ui.Top(_ui.Label(_layer, "TASKS", 11, t.muted, TextAnchor.MiddleLeft, Ui.Face.Mono).rectTransform, 20, 270, 120, 18);
+            var count = _ui.Label(_layer, $"{doneHere} of {area.tasks.Length} done", 14, t.muted, TextAnchor.MiddleRight);
+            Ui.Top(count.rectTransform, 190, 270, 180, 18);
+            var pips = Ui.Top(Ui.New("Pips", _layer), 20, 294, 350, 8);
+            Widgets.Pips(_ui, pips, 0, 0, 350, doneHere, area.tasks.Length, t.ink);
 
             for (var i = 0; i < area.tasks.Length; i++)
-                TaskRow(area.tasks[i], 356 + i * 60, first + i, garden, onTask);
-
-            Ui.Bottom(Widgets.Character(_ui, _layer, t.hoot, "Hoot").rectTransform, 16, 26, 64, 64);
-            Widgets.Bubble(_ui, Ui.Bottom(Ui.New("HootSays", _layer), 86, 26, 288, 66), hootLine, 15);
+                TaskRow(area.tasks[i], i, 318 + i * 78, first + i, garden, onTask);
         }
 
-        void TaskRow(GardenTask task, float y, int index, Garden garden, Action<int> onTask)
+        void TaskRow(GardenTask task, int number, float y, int index, Garden garden, Action<int> onTask)
         {
             var t = _ui.Theme;
-            var row = Ui.Top(_ui.Image(_layer, t.card, "Task").rectTransform, 16, y, 358, 52);
-            Ui.In(_ui.Label(row, task.name, 19, t.ink, TextAnchor.MiddleLeft).rectTransform, 14, 0, 240, 48);
+            var done = index < garden.TasksDone;
+            var next = index == garden.TasksDone;
+            var row = Ui.Top(_ui.Image(_layer, next ? t.card : done ? t.tile : t.pillOutline, "Task").rectTransform, 20, y, 350, 68);
+            _ui.LabelIn(row, (number + 1).ToString("00"), 12, t.muted, 16, 0, 24, 68, TextAnchor.MiddleLeft, Ui.Face.Mono);
+            _ui.LabelIn(row, task.name, 17, done ? t.muted : t.ink, 46, 0, 186, 68, TextAnchor.MiddleLeft,
+                next ? Ui.Face.SemiBold : Ui.Face.Regular);
 
-            if (index < garden.TasksDone)
+            if (done)
             {
-                Ui.In(_ui.Image(row, t.iconCheck, "Check").rectTransform, 262, 13, 22, 22);
-                Ui.In(_ui.Label(row, "Done", 17, t.greenDark, TextAnchor.MiddleLeft).rectTransform, 288, 0, 60, 48);
-                return;
+                var chip = Ui.In(_ui.Image(row, t.tile, "Done").rectTransform, 246, 16, 92, 36);
+                Ui.In(_ui.Image(chip, t.iconCheck, "Check").rectTransform, 12, 10, 16, 16);
+                _ui.LabelIn(chip, "Done", 14, t.ink, 34, 0, 56, 36, TextAnchor.MiddleLeft, Ui.Face.SemiBold);
             }
-
-            var isNext = index == garden.TasksDone;
-            var button = isNext
-                ? _ui.Button(row, t.buttonYellow, () => onTask(task.cost), "Cost")
-                : _ui.Image(row, t.buttonYellow, "Cost");
-            Ui.In(button.rectTransform, 262, 2, 86, 48);
-            Ui.In(_ui.Image(button.transform, t.star, "Star").rectTransform, 14, 10, 24, 24);
-            Ui.In(_ui.Label(button.transform, task.cost.ToString(), 20, t.ink, TextAnchor.MiddleLeft).rectTransform, 44, 0, 36, 44);
-            if (!isNext) button.color = new Color(1f, 1f, 1f, 0.45f);
-            else if (garden.CanAfford(task.cost)) Motion.Add(button, Motion.Kind.Pulse, 1.2f);
+            else if (next)
+            {
+                var button = _ui.Button(row, t.button, () => onTask(task.cost), "Plant");
+                Ui.In(button.rectTransform, 232, 8, 108, 50);
+                _ui.LabelIn(button.transform, "Plant", 17, Color.white, 14, 0, 50, 46, TextAnchor.MiddleLeft, Ui.Face.Bold);
+                Ui.In(_ui.Image(button.transform, t.starWhite, "Star").rectTransform, 66, 15, 16, 16);
+                _ui.LabelIn(button.transform, task.cost.ToString(), 17, Color.white, 84, 0, 20, 46, TextAnchor.MiddleLeft, Ui.Face.Bold);
+                if (garden.CanAfford(task.cost)) Motion.Add(button, Motion.Kind.Pulse, 1.2f);
+            }
+            else
+            {
+                var chip = Ui.In(_ui.Image(row, t.pillOutline, "Locked").rectTransform, 238, 16, 100, 36);
+                Ui.In(_ui.Image(chip, t.iconLock, "Lock").rectTransform, 12, 11, 14, 14);
+                _ui.LabelIn(chip, task.cost == 1 ? "1 star" : $"{task.cost} stars", 14, t.muted, 32, 0, 66, 36, TextAnchor.MiddleLeft);
+            }
         }
     }
 }

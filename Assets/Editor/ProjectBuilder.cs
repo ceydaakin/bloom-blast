@@ -82,9 +82,9 @@ namespace BlastPuzzle.Editor
             theme.frame = Load<Sprite>("Assets/Art/Tiles/frame.png");
             theme.stone = Load<Sprite>("Assets/Art/Tiles/stone.png");
             theme.cell = Load<Sprite>("Assets/Art/Tiles/cell.png");
-            theme.poppy = Load<Sprite>("Assets/Art/Character/poppy.png");
-            theme.hoot = Load<Sprite>("Assets/Art/Character/hoot.png");
-            theme.background = Load<Sprite>("Assets/Art/World/background.png");
+            theme.poppyFrames = CharacterFrames("poppy");
+            theme.hootFrames = CharacterFrames("hoot");
+            theme.backdrop = Load<Sprite>("Assets/Art/World/sky.png");
             theme.cloud1 = Load<Sprite>("Assets/Art/World/cloud1.png");
             theme.cloud2 = Load<Sprite>("Assets/Art/World/cloud2.png");
             theme.treeBare = Load<Sprite>("Assets/Art/World/tree_bare.png");
@@ -97,26 +97,41 @@ namespace BlastPuzzle.Editor
                 Load<Sprite>("Assets/Art/World/flower_blue.png"),
                 Load<Sprite>("Assets/Art/World/flower_purple.png"),
             };
+            theme.storm = Load<Sprite>("Assets/Art/Story/storm.png");
+            theme.stormTree = Load<Sprite>("Assets/Art/Story/storm_tree.png");
+            theme.morning = Load<Sprite>("Assets/Art/Story/morning.png");
+            theme.sunrise = Load<Sprite>("Assets/Art/Story/sunrise.png");
+            theme.rain = Load<Sprite>("Assets/Art/Story/rain.png");
+            theme.journeyPath = Load<Sprite>("Assets/Art/Story/journey_path.png");
             theme.panel = Load<Sprite>("Assets/Art/UI/panel.png");
             theme.card = Load<Sprite>("Assets/Art/UI/card.png");
-            theme.goalTile = Load<Sprite>("Assets/Art/UI/goal_tile.png");
+            theme.tile = Load<Sprite>("Assets/Art/UI/tile.png");
             theme.bubble = Load<Sprite>("Assets/Art/UI/bubble.png");
-            theme.buttonGreen = Load<Sprite>("Assets/Art/UI/btn_green.png");
-            theme.buttonYellow = Load<Sprite>("Assets/Art/UI/btn_yellow.png");
-            theme.badgePink = Load<Sprite>("Assets/Art/UI/badge_pink.png");
-            theme.ribbonPink = Load<Sprite>("Assets/Art/UI/ribbon_pink.png");
-            theme.ribbonPurple = Load<Sprite>("Assets/Art/UI/ribbon_purple.png");
-            theme.track = Load<Sprite>("Assets/Art/UI/track.png");
-            theme.trackFill = Load<Sprite>("Assets/Art/UI/track_fill.png");
-            theme.closeButton = Load<Sprite>("Assets/Art/UI/close.png");
+            theme.bubbleCream = Load<Sprite>("Assets/Art/UI/bubble_cream.png");
+            theme.pill = Load<Sprite>("Assets/Art/UI/pill.png");
+            theme.button = Load<Sprite>("Assets/Art/UI/button.png");
+            theme.pillDark = Load<Sprite>("Assets/Art/UI/pill_dark.png");
+            theme.pillOutline = Load<Sprite>("Assets/Art/UI/pill_outline.png");
+            theme.pip = Load<Sprite>("Assets/Art/UI/pip.png");
+            theme.scene = Load<Sprite>("Assets/Art/UI/scene.png");
+            theme.shadow = Load<Sprite>("Assets/Art/UI/shadow.png");
+            theme.halo = Load<Sprite>("Assets/Art/UI/halo.png");
+            theme.disc = Load<Sprite>("Assets/Art/UI/disc.png");
             theme.iconPause = Load<Sprite>("Assets/Art/UI/icon_pause.png");
             theme.iconBack = Load<Sprite>("Assets/Art/UI/icon_back.png");
             theme.iconClose = Load<Sprite>("Assets/Art/UI/icon_close.png");
             theme.iconCheck = Load<Sprite>("Assets/Art/UI/icon_check.png");
+            theme.iconLock = Load<Sprite>("Assets/Art/UI/icon_lock.png");
+            theme.iconMoves = Load<Sprite>("Assets/Art/UI/icon_moves.png");
             theme.rays = Load<Sprite>("Assets/Art/UI/rays.png");
             theme.star = Load<Sprite>("Assets/Art/UI/star.png");
-            theme.logo = Load<Sprite>("Assets/Art/UI/logo.png");
-            theme.font = Load<Font>("Assets/Art/UI/Fredoka-Bold.ttf");
+            theme.starWhite = Load<Sprite>("Assets/Art/UI/star_white.png");
+            theme.starBig = Load<Sprite>("Assets/Art/UI/star_big.png");
+            theme.sans = Load<Font>("Assets/Art/UI/DMSans-Regular.ttf");
+            theme.sansSemiBold = Load<Font>("Assets/Art/UI/DMSans-SemiBold.ttf");
+            theme.sansBold = Load<Font>("Assets/Art/UI/DMSans-Bold.ttf");
+            theme.serif = Load<Font>("Assets/Art/UI/YoungSerif-Regular.ttf");
+            theme.mono = Load<Font>("Assets/Art/UI/DMMono-Medium.ttf");
             theme.particleMaterial = material;
             theme.pop = Load<AudioClip>("Assets/Art/Audio/pop.ogg");
             theme.rocketSound = Load<AudioClip>("Assets/Art/Audio/rocket.ogg");
@@ -184,6 +199,28 @@ namespace BlastPuzzle.Editor
             // Fail loudly in batch mode so CI and scripts see a non-zero exit code.
             if (summary.result != UnityEditor.Build.Reporting.BuildResult.Succeeded && Application.isBatchMode)
                 EditorApplication.Exit(1);
+        }
+
+        /// <summary>
+        /// A character's frames in CharacterView.Index order. A mood or frame the character doesn't have
+        /// (Hoot never talks) stays null; CharacterView falls back to the open frame. Fails loudly when a
+        /// character has no frames at all, so a missing tools/make_characters.py run can't ship.
+        /// </summary>
+        static Sprite[] CharacterFrames(string who)
+        {
+            var moods = CharacterView.MoodNames;
+            var frames = CharacterView.FrameNames;
+            var sprites = new Sprite[moods.Length * frames.Length];
+            var found = 0;
+            for (var m = 0; m < moods.Length; m++)
+                for (var f = 0; f < frames.Length; f++)
+                {
+                    var sprite = AssetDatabase.LoadAssetAtPath<Sprite>($"Assets/Art/Character/{who}_{moods[m]}_{frames[f]}.png");
+                    sprites[CharacterView.Index((Mood)m, (CharacterView.Frame)f)] = sprite;
+                    if (sprite != null) found++;
+                }
+            if (found == 0) throw new InvalidOperationException($"No frames for {who}. Run tools/make_characters.py first.");
+            return sprites;
         }
 
         static T Load<T>(string path) where T : UnityEngine.Object

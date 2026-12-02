@@ -2,7 +2,7 @@ using UnityEngine;
 
 namespace BlastPuzzle.Client
 {
-    /// <summary>The garden behind everything: a hills backdrop that covers the camera and two drifting clouds.</summary>
+    /// <summary>The garden behind everything: the sky and sand hills (tools/make_ui.py) covering the camera, and two drifting clouds.</summary>
     public sealed class Backdrop : MonoBehaviour
     {
         const float CloudSpeed = 0.25f;
@@ -14,7 +14,7 @@ namespace BlastPuzzle.Client
         public void Build(Theme theme, Camera camera)
         {
             _camera = camera;
-            _background = Make("Background", theme.background, -20);
+            _background = Make("Background", theme.backdrop, -20);
             _clouds = new[] { Make("Cloud", theme.cloud1, -19).transform, Make("Cloud", theme.cloud2, -19).transform };
             Fit();
         }

@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="{{w}}" height="{{h}}" viewBox="0 0 200 240">
+  <defs>
+    <radialGradient id="pp-fur" cx="38%" cy="28%" r="78%">
+      <stop offset="0" stop-color="#FCFAF8"></stop>
+      <stop offset="0.6" stop-color="#DDD4D0"></stop>
+      <stop offset="1" stop-color="#B2A6A2"></stop>
+    </radialGradient>
+    <radialGradient id="pp-iris" cx="50%" cy="32%" r="68%">
+      <stop offset="0" stop-color="#9A6634"></stop>
+      <stop offset="0.55" stop-color="#4A2E14"></stop>
+      <stop offset="1" stop-color="#1A0F05"></stop>
+    </radialGradient>
+    <linearGradient id="pp-ear" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFCACB"></stop>
+      <stop offset="1" stop-color="#F39AA2"></stop>
+    </linearGradient>
+    <linearGradient id="pp-scarf" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FF7A3D"></stop>
+      <stop offset="1" stop-color="#D8400E"></stop>
+    </linearGradient>
+  </defs>
+
+  <g class="b">
+    <g class="earl">
+      <g transform="rotate(-14 76 92)">
+        <ellipse cx="76" cy="50" rx="19" ry="46" fill="url(#pp-fur)" stroke="#8C7F7A" stroke-width="2"></ellipse>
+        <ellipse cx="76" cy="55" rx="9" ry="34" fill="url(#pp-ear)"></ellipse>
+      </g>
+    </g>
+    <g class="earr">
+      <g transform="rotate(16 124 92)">
+        <ellipse cx="124" cy="50" rx="19" ry="46" fill="url(#pp-fur)" stroke="#8C7F7A" stroke-width="2"></ellipse>
+        <ellipse cx="124" cy="55" rx="9" ry="34" fill="url(#pp-ear)"></ellipse>
+      </g>
+    </g>
+
+    <g class="arml"><ellipse cx="62" cy="198" rx="11" ry="17" fill="url(#pp-fur)" stroke="#8C7F7A" stroke-width="2" transform="{{armL}}"></ellipse></g>
+    <g class="armr"><ellipse cx="138" cy="198" rx="11" ry="17" fill="url(#pp-fur)" stroke="#8C7F7A" stroke-width="2" transform="{{armR}}"></ellipse></g>
+
+    <ellipse cx="100" cy="198" rx="42" ry="34" fill="url(#pp-fur)" stroke="#8C7F7A" stroke-width="2"></ellipse>
+    <ellipse cx="100" cy="207" rx="25" ry="20" fill="#FFF8EE"></ellipse>
+    <ellipse cx="78" cy="228" rx="18" ry="8" fill="#F4EEEA" stroke="#8C7F7A" stroke-width="2"></ellipse>
+    <ellipse cx="122" cy="228" rx="18" ry="8" fill="#F4EEEA" stroke="#8C7F7A" stroke-width="2"></ellipse>
+
+    <path d="M62 166 Q100 186 138 166 L136 180 Q100 198 64 180 Z" fill="url(#pp-scarf)"></path>
+    <path d="M114 182 L128 206 L138 190 Z" fill="#C9380B"></path>
+
+    <ellipse cx="100" cy="118" rx="64" ry="56" fill="url(#pp-fur)" stroke="#8C7F7A" stroke-width="2"></ellipse>
+    <path d="M90 66 Q96 56 101 66 Q106 57 111 68" fill="none" stroke="#8C7F7A" stroke-width="2" stroke-linecap="round"></path>
+
+    <g>
+      <circle cx="62" cy="76" r="6" fill="#FFFFFF" stroke="#E6D8C8" stroke-width="1"></circle>
+      <circle cx="72" cy="70" r="6" fill="#FFFFFF" stroke="#E6D8C8" stroke-width="1"></circle>
+      <circle cx="74" cy="82" r="6" fill="#FFFFFF" stroke="#E6D8C8" stroke-width="1"></circle>
+      <circle cx="62" cy="88" r="6" fill="#FFFFFF" stroke="#E6D8C8" stroke-width="1"></circle>
+      <circle cx="56" cy="80" r="6" fill="#FFFFFF" stroke="#E6D8C8" stroke-width="1"></circle>
+      <circle cx="65" cy="80" r="5" fill="#FFB020"></circle>
+    </g>
+
+    <ellipse cx="100" cy="146" rx="27" ry="19" fill="#FFF8EE"></ellipse>
+    <ellipse cx="57" cy="142" rx="12" ry="7" fill="#FF8F7A" opacity="0.45"></ellipse>
+    <ellipse cx="143" cy="142" rx="12" ry="7" fill="#FF8F7A" opacity="0.45"></ellipse>
+
+    <g class="eye">
+      <g class="pup">
+        <ellipse cx="76" cy="120" rx="14" ry="{{eyeRy}}" fill="url(#pp-iris)"></ellipse>
+        <circle cx="71" cy="112" r="5.5" fill="#FFFFFF"></circle>
+        <circle cx="81" cy="127" r="2.4" fill="#FFFFFF" opacity="0.9"></circle>
+      </g>
+    </g>
+    <g class="eye">
+      <g class="pup">
+        <ellipse cx="124" cy="120" rx="14" ry="{{eyeRy}}" fill="url(#pp-iris)"></ellipse>
+        <circle cx="119" cy="112" r="5.5" fill="#FFFFFF"></circle>
+        <circle cx="129" cy="127" r="2.4" fill="#FFFFFF" opacity="0.9"></circle>
+      </g>
+    </g>
+    <path d="{{browL}}" fill="none" stroke="#7A6C67" stroke-width="3.2" stroke-linecap="round"></path>
+    <path d="{{browR}}" fill="none" stroke="#7A6C67" stroke-width="3.2" stroke-linecap="round"></path>
+
+    <path d="M93 136 Q100 131 107 136 Q104 143 100 144 Q96 143 93 136 Z" fill="#F08A93"></path>
+    <path d="M100 144 L100 149" stroke="#8C7F7A" stroke-width="2" stroke-linecap="round"></path>
+    <g class="mouth">
+      <path d="{{mouth}}" fill="{{mouthFill}}" stroke="#6B4A3A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+    </g>
+  </g>
+</svg>

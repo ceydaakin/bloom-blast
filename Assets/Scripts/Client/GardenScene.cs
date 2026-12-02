@@ -61,6 +61,12 @@ namespace BlastPuzzle.Client
                 var image = ui.Image(box, sprite, "Prop");
                 var w = p.W * size.x;
                 var h = w * sprite.rect.height / sprite.rect.width;
+                // Tall, thin art (the bare tree is 35 x 134) would tower over the screen: cap it at the box height.
+                if (h > size.y)
+                {
+                    w *= size.y / h;
+                    h = size.y;
+                }
                 var r = image.rectTransform;
                 r.anchorMin = r.anchorMax = new Vector2(p.X, p.Y);
                 r.pivot = new Vector2(0.5f, 0f);

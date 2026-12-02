@@ -23,6 +23,25 @@ namespace BlastPuzzle.Client
                 : $"{left} more tasks and the {area.name.ToLowerInvariant()} is done.{then}";
         }
 
+        /// <summary>Hoot right after a task: proud of the area when it is finished, otherwise pretending he never worried.</summary>
+        public static string HootAfterTask(GardenBook book, Garden garden, int area)
+        {
+            if (garden.TasksDone >= book.TaskCount) return "Hoo! The whole garden is in bloom. I never doubted you. Well, maybe once.";
+            var (now, _) = book.Locate(garden.TasksDone);
+            if (now != area)
+                return $"Hoo! The {book.areas[area].name.ToLowerInvariant()} is restored! Poppy is doing a happy dance.";
+            return AfterTask[garden.TasksDone % AfterTask.Length];
+        }
+
+        static readonly string[] AfterTask =
+        {
+            "Hoo... it actually looks nice. Not that I was worried.",
+            "I didn't even flinch. Much.",
+            "Hoo, look at that! I knew we could. Mostly.",
+            "Another one done. My feathers have almost stopped shaking.",
+            "Hoo! Even I have to admit, that's lovely.",
+        };
+
         public static string HootNeedsStars(int need) =>
             need == 1 ? "Hoo, one more star! Win a level to earn it." : $"Hoo, {need} more stars! Win levels to earn them.";
 

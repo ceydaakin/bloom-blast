@@ -8,7 +8,7 @@ Blast gems, break the storm's crates and boulders, and bring a bunny's garden ba
 </p>
 
 <p align="center">
-<img src="docs/demo.gif" alt="Gameplay: home, level start, playing, win, garden task" width="300">
+<img src="docs/demo.gif" alt="Gameplay: prologue, journey, home, level start, playing, win, garden task" width="300">
 </p>
 
 <p align="center">
@@ -42,6 +42,9 @@ counts every move out loud and is secretly the proudest of all when a task is do
 </tr>
 </table>
 
+A short storybook prologue tells this the first time you open the game, and the journey screen
+(tap the area card on Home) shows each area's part of the story.
+
 Each level you win earns a star, and each star goes into fixing the garden: clearing the path,
 replanting a tree, mending the fence. Five areas, fifty levels, one garden in full bloom at the end.
 
@@ -64,6 +67,11 @@ it reshuffles by itself, so you are never stuck.
 ## Screens
 
 <table>
+<tr>
+<td align="center"><img src="docs/screens/prologue.png" width="200"><br><b>Prologue</b><br><sub>the night of the storm, in three panels</sub></td>
+<td align="center"><img src="docs/screens/journey.png" width="200"><br><b>The story so far</b><br><sub>five areas along the garden path</sub></td>
+<td align="center"><img src="docs/screens/task-done.png" width="200"><br><b>Task done</b><br><sub>the garden grows back, Poppy cheers</sub></td>
+</tr>
 <tr>
 <td align="center"><img src="docs/screens/home.png" width="200"><br><b>Home</b><br><sub>the garden, your stars and the next task</sub></td>
 <td align="center"><img src="docs/screens/level-start.png" width="200"><br><b>Level start</b><br><sub>goals, moves and Poppy's tip</sub></td>
@@ -112,9 +120,12 @@ then the next level eases off again so you can breathe.
 
   <p align="center"><img src="docs/difficulty.png" alt="Moves per level and bot win rate per level, coloured by tutorial, normal, hard and finale" width="720"></p>
 
-- **The UI is drawn from design tokens.** The six screens were designed as phone mockups first.
+- **The UI is drawn from design tokens.** The nine screens were designed as phone mockups first.
   `tools/make_ui.py` turns their colours and corner radii into 9-slice sprites, and the screens are
   laid out in code with the mockups' own measurements.
+- **The characters are frame-animated.** `tools/make_characters.py` renders Poppy and Hoot in each
+  mood (happy, talking, cheering, worried, sad) with blink and glance frames, and `CharacterView`
+  flips them and adds a bob, hop, shiver or droop.
 - **Everything is generated from code:** the art import settings, the theme, the scene, the player
   settings and the builds. A fresh clone needs no hand-wiring in the editor.
 

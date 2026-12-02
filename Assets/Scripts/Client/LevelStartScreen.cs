@@ -3,9 +3,12 @@ using UnityEngine;
 
 namespace BlastPuzzle.Client
 {
-    /// <summary>Design screen 2, Level start: what to clear, how many moves, Poppy's tip, Play.</summary>
+    /// <summary>Level start: where we are in the story, what to clear, how many moves, Poppy's tip, Play.</summary>
     public sealed class LevelStartScreen
     {
+        const float PanelWidth = 350f;
+        const float TileWidth = 148f;
+
         readonly Ui _ui;
         readonly RectTransform _layer;
 
@@ -22,45 +25,51 @@ namespace BlastPuzzle.Client
             _ui.Clear(_layer);
             _layer.gameObject.SetActive(true);
             var t = _ui.Theme;
-            _ui.Shade(_layer, new Color(0.16f, 0.1f, 0.06f, 0.45f));
+            _ui.Shade(_layer, new Color(0.18f, 0.125f, 0.024f, 0.48f));
 
-            var panel = Ui.Top(_ui.Image(_layer, t.panel, "Panel").rectTransform, 22, 150, 346, 486);
-            Widgets.Ribbon(_ui, panel, t.ribbonPink, $"Level {number}", t.pinkDark, 170);
-            Ui.InCentre(_ui.Label(panel, area.ToUpperInvariant(), 15, t.inkSoft).rectTransform, 48, 300, 20);
-            Ui.InCentre(_ui.Label(panel, "Clear these to win", 22, t.ink).rectTransform, 70, 300, 30);
-            GoalRow(panel, goals, 112, 120, 110);
-
-            var movesLabel = _ui.Label(panel, $"<color=#e5668f>{moves}</color> moves", 22, t.ink);
-            movesLabel.supportRichText = true;
-            Ui.InCentre(movesLabel.rectTransform, 234, 300, 30);
-
-            Ui.In(Widgets.Character(_ui, panel, t.poppy, "Poppy").rectTransform, 22, 290, 66, 66);
-            Widgets.Bubble(_ui, Ui.In(Ui.New("Tip", panel), 94, 274, 228, 98), tip, 14);
-
-            var play = Widgets.GreenButton(_ui, panel, "Play", 34, onPlay);
-            Ui.In(play.rectTransform, 22, 386, 302, 80);
-            Motion.Add(play, Motion.Kind.Pulse, 0.6f);
-
-            var close = _ui.Button(_layer, t.closeButton, onClose, "Close");
-            Ui.Top(close.rectTransform, 328, 126, 46, 46);
-            var x = _ui.Image(close.transform, t.iconClose, "X").rectTransform;
-            x.anchorMin = x.anchorMax = x.pivot = new Vector2(0.5f, 0.5f);
-            x.sizeDelta = new Vector2(20, 20);
-            _ui.PopIn(panel);
-        }
-
-        /// <summary>One tile per obstacle kind the level has, centred in the panel.</summary>
-        void GoalRow(RectTransform panel, Goals goals, float y, float w, float h)
-        {
-            var t = _ui.Theme;
             var kinds = goals.Kinds();
-            const float gap = 14f;
-            var x = (346 - (kinds.Count * w + (kinds.Count - 1) * gap)) / 2f;
-            foreach (var (icon, count) in kinds)
+            var tiles = kinds.Count + 1;   // every obstacle kind, then the moves
+            var rows = (tiles + 1) / 2;
+            var goalsTop = 124f;
+            var tipTop = goalsTop + 22f + rows * 82f + 4f;
+            var playTop = tipTop + 100f;
+            var height = playTop + 72f + 22f;
+
+            var panel = Ui.Top(_ui.Image(_layer, t.panel, "Panel").rectTransform, 20, 132, PanelWidth, height);
+            var inArea = (number - 1) % GardenBook.LevelsPerArea + 1;
+            _ui.LabelIn(panel, $"{area.ToUpperInvariant()} · {inArea} OF {GardenBook.LevelsPerArea}", 12, t.muted,
+                0, 30, PanelWidth, 18, TextAnchor.MiddleCenter, Ui.Face.Mono);
+            _ui.LabelIn(panel, $"Level {number}", 44, t.ink, 0, 50, PanelWidth, 54, TextAnchor.MiddleCenter, Ui.Face.Serif);
+
+            _ui.LabelIn(panel, "GOALS", 11, t.muted, 22, goalsTop, 200, 16, TextAnchor.MiddleLeft, Ui.Face.Mono);
+            for (var i = 0; i < tiles; i++)
             {
-                Widgets.GoalTile(_ui, panel, x, y, w, h, icon == Goals.Kind.Crate ? t.crate : t.stone, count);
-                x += w + gap;
+                var x = 22f + i % 2 * (TileWidth + 10f);
+                var y = goalsTop + 22f + i / 2 * 82f;
+                if (i < kinds.Count)
+                {
+                    var (kind, count) = kinds[i];
+                    var crate = kind == Goals.Kind.Crate;
+                    Widgets.GoalTile(_ui, panel, x, y, TileWidth, crate ? t.crate : t.stone, count, crate ? "crates" : "boulders");
+                }
+                else
+                {
+                    Widgets.MovesTile(_ui, panel, x, y, TileWidth, moves);
+                }
             }
+
+            Widgets.Character(_ui, Ui.In(Ui.New("Poppy", panel), 22, tipTop, 64, 77), Who.Poppy, Mood.Talk);
+            var bubble = Ui.In(Ui.New("Tip", panel), 98, tipTop, 230, 88);
+            Widgets.Bubble(_ui, bubble, "Poppy", tip, 14);
+            _ui.PopIn(bubble, 0.4f, 0.35f);
+
+            var play = Widgets.Primary(_ui, panel, "Play", 28, onPlay);
+            Ui.In(play.rectTransform, 22, playTop, PanelWidth - 44, 72);
+            Motion.Add(play, Motion.Kind.Pulse, 0.5f);
+
+            var close = Widgets.IconButton(_ui, panel, t.iconClose, onClose);
+            Ui.In(close.rectTransform, PanelWidth - 56, 12, 44, 44);
+            _ui.PopIn(panel);
         }
     }
 }

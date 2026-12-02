@@ -19,10 +19,12 @@ namespace BlastPuzzle.Client
         public Sprite cell;
         public Sprite frame;
 
+        [Header("Characters (tools/make_characters.py), indexed by CharacterView.Index")]
+        public Sprite[] poppyFrames;
+        public Sprite[] hootFrames;
+
         [Header("World")]
-        public Sprite poppy;
-        public Sprite hoot;
-        public Sprite background;
+        public Sprite backdrop;
         public Sprite cloud1;
         public Sprite cloud2;
         public Sprite treeBare;
@@ -31,27 +33,46 @@ namespace BlastPuzzle.Client
         public Sprite fence;
         public Sprite[] flowers;
 
+        [Header("Story (tools/make_ui.py)")]
+        public Sprite storm;
+        public Sprite stormTree;
+        public Sprite morning;
+        public Sprite sunrise;
+        public Sprite rain;
+        public Sprite journeyPath;
+
         [Header("UI kit (tools/make_ui.py, from the design tokens)")]
         public Sprite panel;
         public Sprite card;
-        public Sprite goalTile;
+        public Sprite tile;
         public Sprite bubble;
-        public Sprite buttonGreen;
-        public Sprite buttonYellow;
-        public Sprite badgePink;
-        public Sprite ribbonPink;
-        public Sprite ribbonPurple;
-        public Sprite track;
-        public Sprite trackFill;
-        public Sprite closeButton;
+        public Sprite bubbleCream;
+        public Sprite pill;
+        public Sprite button;
+        public Sprite pillDark;
+        public Sprite pillOutline;
+        public Sprite pip;
+        public Sprite scene;
+        public Sprite shadow;
+        public Sprite halo;
+        public Sprite disc;
         public Sprite iconPause;
         public Sprite iconBack;
         public Sprite iconClose;
         public Sprite iconCheck;
+        public Sprite iconLock;
+        public Sprite iconMoves;
         public Sprite rays;
         public Sprite star;
-        public Sprite logo;
-        public Font font;
+        public Sprite starWhite;
+        public Sprite starBig;
+
+        [Header("Fonts (Google Fonts, OFL)")]
+        public Font sans;
+        public Font sansSemiBold;
+        public Font sansBold;
+        public Font serif;
+        public Font mono;
 
         [Header("Effects")]
         public Material particleMaterial;
@@ -64,15 +85,14 @@ namespace BlastPuzzle.Client
         public AudioClip win;
         public AudioClip lose;
 
-        [Header("Colours")]
-        public Color sky = new Color32(0xcd, 0xeb, 0xfa, 0xff);
-        public Color cellTint = new Color32(0xd9, 0xb9, 0x8f, 0xff);
-        public Color ink = new Color32(0x5a, 0x3a, 0x26, 0xff);
-        public Color inkSoft = new Color32(0x8a, 0x6a, 0x52, 0xff);
-        public Color greenDark = new Color32(0x3e, 0x7a, 0x26, 0xff);
-        public Color pinkDark = new Color32(0x8a, 0x35, 0x53, 0xff);
-        public Color purpleDark = new Color32(0x4a, 0x3b, 0x78, 0xff);
-        public Color starYellow = new Color32(0xff, 0xd2, 0x3f, 0xff);
+        [Header("Colours (design tokens)")]
+        public Color sky = new Color32(0xc4, 0xd5, 0xe3, 0xff);
+        public Color ink = new Color32(0x2e, 0x20, 0x06, 0xff);
+        public Color muted = new Color32(0x6b, 0x64, 0x57, 0xff);
+        public Color cream = new Color32(0xfb, 0xf0, 0xdc, 0xff);
+        public Color orange = new Color32(0xf3, 0x46, 0x12, 0xff);
+        public Color cellLight = new Color32(0xf6, 0xec, 0xd8, 0xff);
+        public Color cellDark = new Color32(0xef, 0xe2, 0xc8, 0xff);
 
         public Sprite SpriteFor(Tile tile) =>
             tile.Kind == TileKind.Crate && tile.Hp > 1 ? crateTough : SpriteFor(tile.Kind);

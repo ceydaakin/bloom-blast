@@ -66,7 +66,7 @@ namespace BlastPuzzle.Client
                 {
                     var c = new Cell(x, y);
                     var bg = MakeSprite("cell", _theme.cell, _cells, 0);
-                    bg.color = _theme.cellTint;
+                    bg.color = (x + y) % 2 == 0 ? _theme.cellLight : _theme.cellDark;   // the design's checkered tray
                     bg.transform.localPosition = Pos(c);
                     Fit(bg, CellFill);
                     var tile = board.At(c);

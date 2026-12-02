@@ -61,16 +61,22 @@ win a level -> +1 star -> spend stars on the next garden task -> the scene chang
 | | Role | Where they speak |
 |---|---|---|
 | **Poppy** (bunny) | the hopeful hero | the tip on level start, reactions in game, the win line, "Again! I can feel it." on a loss |
-| **Hoot** (owl) | the worried sidekick | home ("2 more tasks and the front gate is done"), garden tasks, the loss ("Hoo... one crate!") |
+| **Hoot** (owl) | the worried sidekick | the prologue, home ("2 more tasks and the front gate is done"), the journey, garden tasks, task done, the loss ("Hoo... one crate!") |
 
 In-game reactions come from the game state (`Client/Lines.cs`):
 - When a rocket is made, Poppy says "Ooh, a rocket! Tap it!"
 - When three or fewer goals are left, she says "Almost there!"
 - With five or fewer moves left she says "Only N left and M moves...". She adds "Fire that rocket!"
-  when one is on the board, and her idle bob turns into a nervous tremble.
+  when one is on the board, and she switches to her worried frames and shivers.
 
 The 50 level tips and win lines are in `tools/LevelLab/story.json`. Each area has its own small
 story beat: the gate, the scarecrow, the frogs, the picnic and the giant sunflower.
+
+The story is told in three places. A storybook **prologue** (the storm, Hoot's despair the morning
+after, Poppy's promise that every win earns a star and every star fixes one thing) opens a brand
+new garden, so the core loop is introduced as story. The **journey** screen shows each area's beat
+along a path (`beat` in `garden.json`). And each bought task gets a **task done** moment: the piece
+pops back into the scene, Poppy cheers and Hoot pretends he never worried (`done` in `garden.json`).
 
 ## Difficulty
 

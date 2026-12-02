@@ -5,8 +5,8 @@ using UnityEngine;
 namespace BlastPuzzle.Client
 {
     /// <summary>
-    /// Design screen 1, Home: star count, logo, the current area's progress, the garden with Poppy and
-    /// Hoot, one big "Level N" button and the next star task. One obvious action, one optional one.
+    /// Home: stars, the title, the current area (tap it for the garden journey), Poppy and Hoot in the
+    /// garden, then the next star task and one big Play. One obvious action, one optional one.
     /// </summary>
     public sealed class HomeScreen
     {
@@ -21,60 +21,63 @@ namespace BlastPuzzle.Client
 
         public void Hide() => _layer.gameObject.SetActive(false);
 
-        public void Show(GardenBook book, Garden garden, int levelCount, Action onPlay, Action onTasks)
+        public void Show(GardenBook book, Garden garden, int levelCount, Action onPlay, Action onTasks, Action onJourney)
         {
             _ui.Clear(_layer);
             _layer.gameObject.SetActive(true);
             var t = _ui.Theme;
 
-            Widgets.StarPill(_ui, _layer, 16, 18, garden.Stars);
-            Ui.Top(_ui.Image(_layer, t.logo, "Logo").rectTransform, 45, 70, 300, 150);
+            Widgets.StarPill(_ui, _layer, 20, 20, garden.Stars);
+            var title = _ui.Label(_layer, "Bloom <color=#F34612>Blast</color>", 48, t.ink, TextAnchor.MiddleCenter, Ui.Face.Serif);
+            Ui.Top(title.rectTransform, 0, 78, Ui.DesignWidth, 60);
 
             var (areaIndex, doneInArea) = book.Locate(garden.TasksDone);
-            var area = book.areas[areaIndex];
-            AreaCard(area, areaIndex, book.areas.Length, doneInArea);
+            AreaCard(book.areas[areaIndex], areaIndex, book.areas.Length, doneInArea, onJourney);
 
-            var scene = Ui.Top(Ui.New("Garden", _layer), 0, 336, Ui.DesignWidth, 232);
+            // The garden first, so Hoot's bubble and the characters stand in front of its trees.
+            var scene = Ui.Top(Ui.New("Garden", _layer), 20, 450, 350, 120);
             GardenScene.Build(_ui, scene, doneInArea);
-
-            var poppy = Ui.Top(Widgets.Character(_ui, _layer, t.poppy, "Poppy").rectTransform, 112, 452, 112, 112);
-            Motion.Add(poppy, Motion.Kind.Bob);
-            Ui.Top(Widgets.Character(_ui, _layer, t.hoot, "Hoot").rectTransform, 238, 482, 84, 84);
-            var bubble = Ui.Top(Ui.New("HootSays", _layer), 196, 384, 178, 86);
-            Widgets.Bubble(_ui, bubble, Lines.HootAtHome(book, garden, levelCount), 15);
+            var bubble = Ui.Top(Ui.New("HootSays", _layer), 120, 276, 250, 104);
+            Widgets.Bubble(_ui, bubble, "Hoot", Lines.HootAtHome(book, garden, levelCount), 14, cream: true);
+            _ui.PopIn(bubble, 0.4f, 0.3f);
+            Widgets.Character(_ui, Ui.Top(Ui.New("Poppy", _layer), 92, 398, 130, 156), Who.Poppy, Mood.Happy);
+            Widgets.Character(_ui, Ui.Top(Ui.New("Hoot", _layer), 238, 420, 120, 132), Who.Hoot, Mood.Happy);
 
             var allCleared = garden.Cleared >= levelCount;
-            var playText = allCleared ? "Play again" : $"Level {garden.Cleared + 1}";
-            var play = Widgets.GreenButton(_ui, _layer, playText, 40, onPlay);
-            Ui.Bottom(play.rectTransform, 24, 176, 342, 86);
-            Motion.Add(play, Motion.Kind.Pulse, 0.6f);
+            var play = _ui.Button(_layer, t.button, onPlay, "Play");
+            Ui.Bottom(play.rectTransform, 20, 34, 350, 80);
+            _ui.LabelIn(play.transform, "PLAY", 12, Color.white, 0, 12, 350, 18, TextAnchor.MiddleCenter, Ui.Face.Mono);
+            _ui.LabelIn(play.transform, allCleared ? "Play again" : $"Level {garden.Cleared + 1}", 30, Color.white,
+                0, 30, 350, 38, TextAnchor.MiddleCenter, Ui.Face.Bold);
+            Motion.Add(play, Motion.Kind.Pulse, 0.5f);
 
             var task = book.Task(garden.TasksDone);
-            if (task != null) TaskButton(task, garden.CanAfford(task.cost), onTasks);
+            if (task != null) TaskCard(task, garden.CanAfford(task.cost), onTasks);
         }
 
-        void AreaCard(GardenArea area, int index, int areaCount, int done)
+        void AreaCard(GardenArea area, int index, int areaCount, int done, Action onJourney)
         {
             var t = _ui.Theme;
-            var card = Ui.Top(_ui.Image(_layer, t.card, "Area").rectTransform, 70, 236, 250, 108);
-            Ui.InCentre(_ui.Label(card, $"AREA {index + 1} OF {areaCount}", 14, t.inkSoft).rectTransform, 10, 230, 18);
-            Ui.InCentre(_ui.Label(card, area.name, 24, t.ink).rectTransform, 27, 230, 32);
-            var track = Ui.In(_ui.Image(card, t.track, "Track").rectTransform, 18, 62, 214, 16);
-            var fraction = done / (float)area.tasks.Length;
-            if (fraction > 0f) Ui.In(_ui.Image(track, t.trackFill, "Fill").rectTransform, 2, 2, 210 * fraction, 12);
-            Ui.InCentre(_ui.Label(card, $"{done} of {area.tasks.Length} tasks done", 14, t.ink).rectTransform, 80, 230, 18);
+            var card = _ui.Button(_layer, t.card, onJourney, "Area").rectTransform;
+            Ui.Top(card, 20, 156, 350, 100);
+            _ui.LabelIn(card, $"AREA {index + 1} OF {areaCount}", 12, t.muted, 20, 14, 200, 18, TextAnchor.MiddleLeft, Ui.Face.Mono);
+            _ui.LabelIn(card, $"{done} of {area.tasks.Length} tasks", 13, t.muted, 180, 14, 150, 18, TextAnchor.MiddleRight);
+            _ui.LabelIn(card, area.name, 26, t.ink, 20, 34, 310, 32, TextAnchor.MiddleLeft, Ui.Face.SemiBold);
+            Widgets.Pips(_ui, card, 20, 76, 310, done, area.tasks.Length, t.ink);
         }
 
-        void TaskButton(GardenTask task, bool affordable, Action onTasks)
+        void TaskCard(GardenTask task, bool affordable, Action onTasks)
         {
             var t = _ui.Theme;
-            var button = _ui.Button(_layer, t.buttonYellow, onTasks, "Task");
-            Ui.Bottom(button.rectTransform, 24, 112, 342, 54);
-            var name = _ui.Label(button.transform, task.name, 22, t.ink, TextAnchor.MiddleRight);
-            Ui.In(name.rectTransform, 10, 0, 240, 50);
-            Ui.In(_ui.Image(button.transform, t.star, "Star").rectTransform, 258, 12, 26, 26);
-            Ui.In(_ui.Label(button.transform, task.cost.ToString(), 22, t.ink, TextAnchor.MiddleLeft).rectTransform, 288, 0, 40, 50);
-            if (affordable) Motion.Add(button, Motion.Kind.Pulse, 1.2f);
+            var card = _ui.Button(_layer, t.card, onTasks, "Task");
+            Ui.Bottom(card.rectTransform, 20, 126, 350, 70);
+            var icon = Ui.In(_ui.Image(card.transform, t.tile, "IconBox").rectTransform, 14, 12, 44, 44);
+            Ui.In(_ui.Image(icon, t.crate, "Crate").rectTransform, 7, 7, 30, 30);
+            var box = (RectTransform)card.transform;
+            _ui.LabelIn(box, "NEXT TASK", 11, t.muted, 72, 14, 190, 16, TextAnchor.MiddleLeft, Ui.Face.Mono);
+            _ui.LabelIn(box, task.name, 17, t.ink, 72, 30, 200, 24, TextAnchor.MiddleLeft, Ui.Face.SemiBold);
+            var cost = Widgets.CostPill(_ui, box, 274, 12, task.cost);
+            if (affordable) Motion.Add(cost, Motion.Kind.Pulse, 1.4f);
         }
     }
 }

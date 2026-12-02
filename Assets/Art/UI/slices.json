@@ -3,100 +3,100 @@
   {
    "file": "UI/panel.png",
    "border": [
-    78,
-    96,
-    78,
-    78
-   ]
-  },
-  {
-   "file": "UI/card.png",
-   "border": [
-    66,
-    78,
-    66,
-    66
-   ]
-  },
-  {
-   "file": "UI/goal_tile.png",
-   "border": [
-    66,
-    66,
-    66,
-    66
-   ]
-  },
-  {
-   "file": "UI/bubble.png",
-   "border": [
-    60,
-    60,
-    60,
-    60
-   ]
-  },
-  {
-   "file": "UI/btn_green.png",
-   "border": [
     84,
-    105,
+    96,
     84,
     84
    ]
   },
   {
-   "file": "UI/btn_yellow.png",
+   "file": "UI/card.png",
    "border": [
     60,
-    72,
+    69,
     60,
     60
    ]
   },
   {
-   "file": "UI/badge_pink.png",
+   "file": "UI/tile.png",
    "border": [
-    78,
-    93,
-    78,
-    78
+    48,
+    48,
+    48,
+    48
    ]
   },
   {
-   "file": "UI/ribbon_pink.png",
+   "file": "UI/bubble.png",
+   "border": [
+    48,
+    48,
+    48,
+    48
+   ]
+  },
+  {
+   "file": "UI/bubble_cream.png",
+   "border": [
+    48,
+    48,
+    48,
+    48
+   ]
+  },
+  {
+   "file": "UI/pill.png",
    "border": [
     66,
-    66,
+    75,
     66,
     66
    ]
   },
   {
-   "file": "UI/ribbon_purple.png",
+   "file": "UI/button.png",
    "border": [
-    66,
-    66,
-    66,
-    66
+    60,
+    75,
+    60,
+    60
    ]
   },
   {
-   "file": "UI/track.png",
+   "file": "UI/pill_dark.png",
    "border": [
-    33,
-    33,
-    33,
-    33
+    36,
+    36,
+    36,
+    36
    ]
   },
   {
-   "file": "UI/track_fill.png",
+   "file": "UI/pill_outline.png",
    "border": [
-    27,
-    27,
-    27,
-    27
+    36,
+    36,
+    36,
+    36
+   ]
+  },
+  {
+   "file": "UI/pip.png",
+   "border": [
+    12,
+    12,
+    12,
+    12
+   ]
+  },
+  {
+   "file": "UI/tray.png",
+   "border": [
+    72,
+    90,
+    72,
+    72
    ]
   },
   {
