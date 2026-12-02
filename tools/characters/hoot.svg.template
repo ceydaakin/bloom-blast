@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="{{w}}" height="{{h}}" viewBox="0 0 200 220">
+  <defs>
+    <radialGradient id="ho-body" cx="40%" cy="28%" r="80%">
+      <stop offset="0" stop-color="#C9915E"></stop>
+      <stop offset="0.6" stop-color="#8A5A35"></stop>
+      <stop offset="1" stop-color="#5A371B"></stop>
+    </radialGradient>
+    <radialGradient id="ho-face" cx="50%" cy="35%" r="70%">
+      <stop offset="0" stop-color="#FFF8EA"></stop>
+      <stop offset="1" stop-color="#EAD0A8"></stop>
+    </radialGradient>
+    <radialGradient id="ho-iris" cx="50%" cy="35%" r="65%">
+      <stop offset="0" stop-color="#FFE08A"></stop>
+      <stop offset="0.6" stop-color="#F3A33B"></stop>
+      <stop offset="1" stop-color="#C46A0C"></stop>
+    </radialGradient>
+    <clipPath id="ho-cl"><circle cx="72" cy="104" r="24"></circle></clipPath>
+    <clipPath id="ho-cr"><circle cx="128" cy="104" r="24"></circle></clipPath>
+  </defs>
+
+  <g class="b">
+    <g class="tuft">
+      <path d="M54 64 L40 22 Q62 34 84 48 Z" fill="#6E4526" stroke="#4A2C14" stroke-width="2" stroke-linejoin="round"></path>
+      <path d="M146 64 L160 22 Q138 34 116 48 Z" fill="#6E4526" stroke="#4A2C14" stroke-width="2" stroke-linejoin="round"></path>
+    </g>
+
+    <g class="wingl"><ellipse cx="36" cy="132" rx="20" ry="44" fill="#6E4526" stroke="#4A2C14" stroke-width="2" transform="rotate(12 36 132)"></ellipse></g>
+    <g class="wingr"><ellipse cx="164" cy="132" rx="20" ry="44" fill="#6E4526" stroke="#4A2C14" stroke-width="2" transform="rotate(-12 164 132)"></ellipse></g>
+
+    <ellipse cx="100" cy="122" rx="72" ry="80" fill="url(#ho-body)" stroke="#4A2C14" stroke-width="2"></ellipse>
+    <ellipse cx="100" cy="166" rx="42" ry="34" fill="#E9CFA4"></ellipse>
+    <path d="M82 156 Q86 162 90 156 M98 156 Q102 162 106 156 M114 156 Q118 162 122 156 M90 172 Q94 178 98 172 M106 172 Q110 178 114 172" fill="none" stroke="#B8915E" stroke-width="2" stroke-linecap="round"></path>
+
+    <path d="M100 76 C86 56 38 58 38 102 C38 136 70 146 100 132 C130 146 162 136 162 102 C162 58 114 56 100 76 Z" fill="url(#ho-face)"></path>
+
+    <g class="eye">
+      <circle cx="72" cy="104" r="24" fill="#FFFFFF"></circle>
+      <g class="pup">
+        <circle cx="72" cy="106" r="15" fill="url(#ho-iris)"></circle>
+        <circle cx="72" cy="106" r="{{pupil}}" fill="#1E1206"></circle>
+        <circle cx="66" cy="99" r="4.5" fill="#FFFFFF"></circle>
+        <circle cx="78" cy="112" r="2" fill="#FFFFFF"></circle>
+      </g>
+      <ellipse cx="72" cy="{{lidY}}" rx="30" ry="24" fill="#9A6640" clip-path="url(#ho-cl)"></ellipse>
+    </g>
+    <g class="eye">
+      <circle cx="128" cy="104" r="24" fill="#FFFFFF"></circle>
+      <g class="pup">
+        <circle cx="128" cy="106" r="15" fill="url(#ho-iris)"></circle>
+        <circle cx="128" cy="106" r="{{pupil}}" fill="#1E1206"></circle>
+        <circle cx="122" cy="99" r="4.5" fill="#FFFFFF"></circle>
+        <circle cx="134" cy="112" r="2" fill="#FFFFFF"></circle>
+      </g>
+      <ellipse cx="128" cy="{{lidY}}" rx="30" ry="24" fill="#9A6640" clip-path="url(#ho-cr)"></ellipse>
+    </g>
+
+    <circle cx="72" cy="104" r="27" fill="none" stroke="#2E2006" stroke-width="3"></circle>
+    <circle cx="128" cy="104" r="27" fill="none" stroke="#2E2006" stroke-width="3"></circle>
+    <path d="M98 100 Q100 95 102 100" fill="none" stroke="#2E2006" stroke-width="3" stroke-linecap="round"></path>
+
+    <path d="{{browL}}" fill="none" stroke="#5A371B" stroke-width="6" stroke-linecap="round"></path>
+    <path d="{{browR}}" fill="none" stroke="#5A371B" stroke-width="6" stroke-linecap="round"></path>
+
+    <path d="M92 124 Q100 116 108 124 Q104 136 100 141 Q96 136 92 124 Z" fill="#F38A2B" stroke="#B8580F" stroke-width="1.5" stroke-linejoin="round"></path>
+
+    <ellipse cx="84" cy="201" rx="12" ry="6" fill="#F38A2B" stroke="#B8580F" stroke-width="1.5"></ellipse>
+    <ellipse cx="116" cy="201" rx="12" ry="6" fill="#F38A2B" stroke="#B8580F" stroke-width="1.5"></ellipse>
+  </g>
+</svg>
