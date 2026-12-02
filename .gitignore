@@ -10,6 +10,7 @@
 /[Rr]ecordings/
 *.csproj
 !tests-dotnet/*.csproj
+!tools/LevelLab/*.csproj
 *.sln
 *.slnx
 *.suo
@@ -33,3 +34,5 @@ tests-dotnet/obj/
 
 # Unity IAP writes this stub on import; the game has no purchases
 /Assets/Resources/BillingMode.json*
+tools/LevelLab/bin/
+tools/LevelLab/obj/

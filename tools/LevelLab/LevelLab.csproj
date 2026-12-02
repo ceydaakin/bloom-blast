@@ -1,0 +1,14 @@
+<!-- Generates the 50 levels and tunes each one's move count by simulating the GreedyBot on the real
+     Core rules. Run from the repo root: dotnet run (Release) with project tools/LevelLab -->
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <RollForward>Major</RollForward>
+    <LangVersion>9.0</LangVersion>
+    <Nullable>disable</Nullable>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../Assets/Scripts/Core/**/*.cs" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,16 @@
+{
+  "intro": "The storm\u0027s last pile blocks the whole gate! This is a big one, Hoot is covering his eyes.",
+  "outro": "The gate is free! Welcome home, little garden.",
+  "hard": true,
+  "moves": 15,
+  "rows": [
+    "???????",
+    "???????",
+    "???????",
+    "cc???cc",
+    "?c???c?",
+    "c?c?c?c",
+    "c?c?c?c",
+    "c?ccc?c"
+  ]
+}

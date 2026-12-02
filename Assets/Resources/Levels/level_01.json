@@ -1,15 +1,15 @@
 {
-    "patch": "Carrot Patch",
-    "intro": "Oh no! The storm threw crates all over my carrot patch. Tap two or more matching gems next to a crate to break it!",
-    "outro": "My carrots can breathe again! Thank you!",
-    "moves": 18,
-    "rows": [
-        "??????",
-        "??????",
-        "??????",
-        "??????",
-        "c????c",
-        "?cccc?",
-        "c????c"
-    ]
+  "intro": "The storm threw crates all over the front gate! Tap two or more matching gems next to a crate to break it.",
+  "outro": "The first crates are gone. We can do this!",
+  "hard": false,
+  "moves": 15,
+  "rows": [
+    "??????",
+    "??????",
+    "??????",
+    "??????",
+    "??cc??",
+    "c????c",
+    "c????c"
+  ]
 }
